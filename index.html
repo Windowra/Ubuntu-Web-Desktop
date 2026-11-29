@@ -290,6 +290,14 @@ body.ov-on .d-icon { visibility: hidden; }
 .f-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 4px; align-content: start; }
 .f-item { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px 8px; border-radius: 12px; text-align: center; } .f-item:hover { background: var(--hover); } .f-item.sel { background: color-mix(in srgb, var(--accent) 24%, transparent); } .f-item.drop { background: color-mix(in srgb, var(--accent) 36%, transparent); }
 .f-ico { position: relative; width: 64px; height: 64px; display: grid; place-items: center; } .f-thumb { width: 64px; height: 64px; border-radius: 6px; background: #fff center / cover no-repeat; box-shadow: 0 1px 5px rgba(0, 0, 0, .35); }
+/* media thumbnails (Files): poster frames, cover art, length badges */
+.f-mwrap { position: relative; display: grid; place-items: center; }
+.f-mthumb { position: relative; overflow: hidden; background-color: #1d1d1f; background-size: cover; background-position: center; background-repeat: no-repeat; } .f-mthumb.is-audio { background-color: #3d3846; }
+.view-grid .f-mthumb.is-video::before, .view-grid .f-mthumb.is-video::after { content: ''; position: absolute; top: 0; bottom: 0; width: 4px; background: repeating-linear-gradient(180deg, #0c0c0d 0 2px, #cfcfd2 2px 4px, #0c0c0d 4px 6px); opacity: .92; } .view-grid .f-mthumb.is-video::before { left: 0; } .view-grid .f-mthumb.is-video::after { right: 0; }
+.f-dur { position: absolute; right: 3px; bottom: 3px; padding: 0 5px; border-radius: 5px; font-size: 10.5px; font-weight: 800; line-height: 15px; letter-spacing: .01em; color: #fff; background: rgba(0, 0, 0, .74); font-variant-numeric: tabular-nums; pointer-events: none; }
+.view-grid .is-video + .f-dur { right: 7px; }
+.view-list .f-lico { width: 28px; height: 28px; } .view-list .f-lico .f-mthumb { border-radius: 4px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25); }
+.f-col.dur { width: 74px; text-align: right; color: var(--dim-fg); font-variant-numeric: tabular-nums; } .f-head .f-col.dur { color: inherit; }
 .f-star { position: absolute; top: 2px; right: 2px; color: #f5c211; } .f-name { font-weight: 500; font-size: 13px; line-height: 1.25; word-break: break-word; max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .f-list { display: flex; flex-direction: column; }
 .f-row { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border-radius: 8px; } .f-row.f-entry:hover { background: var(--hover); } .f-row.f-entry.sel { background: color-mix(in srgb, var(--accent) 24%, transparent); } .f-row.drop { background: color-mix(in srgb, var(--accent) 36%, transparent); }
@@ -421,6 +429,69 @@ body.ov-on .d-icon { visibility: hidden; }
 .ac-detail { display: flex; flex-direction: column; gap: 14px; max-width: 780px; } .ac-back { align-self: flex-start; } .ac-dh { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; } .ac-dh > div:nth-child(2) { flex: 1; min-width: 200px; } .ac-dh h1 { font-size: 28px; font-weight: 800; } .ac-dh p { color: var(--dim-fg); } .ac-dh small { color: var(--dim-fg); } .ac-act { flex: none; } .ac-btns { display: flex; gap: 8px; } .ac-prog { display: flex; flex-direction: column; gap: 6px; width: 200px; } .ac-prog .upd-bar { width: 100%; } .ac-desc { line-height: 1.6; color: var(--win-fg); } .ac-info { margin-top: 4px; }
 
 .ff-index { padding: 18px 28px; background: #fff; color: #111; min-height: 100%; font-family: var(--font); } .ff-index h1 { font-size: 22px; font-weight: 700; border-bottom: 1px solid #ddd; padding-bottom: 8px; margin-bottom: 12px; } .ff-index ul { list-style: none; margin: 0; padding: 0; } .ff-index li { padding: 3px 0; } .ff-index a { color: #0060df; text-decoration: none; } .ff-index a:hover { text-decoration: underline; }
+
+/* ---- 45-archive.css ---- */
+/* Archive Manager */
+.ar-win .win-body { display: flex; flex-direction: column; overflow: hidden; background: var(--view-bg); position: relative; }
+.ar { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; outline: none; }
+.ar-title { display: flex; flex-direction: column; align-items: center; line-height: 1.15; min-width: 0; max-width: 100%; }
+.ar-title .hb-title { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ar-sub { font-size: 11px; color: var(--dim-fg); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ar-sub:empty { display: none; }
+.ar-xbtn { gap: 7px; padding: 0 14px; border-radius: 18px; font-weight: 700; }
+.ar-bigicon { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); margin-bottom: 4px; }
+.ar-errbtns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+.ar-hint { font-size: 12px; color: var(--dim-fg); margin-top: 10px; }
+
+.ar-pathbar { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-bottom: 1px solid var(--border-s); min-height: 44px; }
+.ar-up { flex: none; } .ar-up:disabled { opacity: .35; }
+.ar-crumbs { flex: 1; min-width: 0; display: flex; align-items: center; overflow: hidden; white-space: nowrap; }
+.ar-crumb { border: 0; background: transparent; color: inherit; padding: 5px 8px; border-radius: 8px; font: inherit; cursor: pointer; max-width: 240px; overflow: hidden; text-overflow: ellipsis; } .ar-crumb:hover { background: var(--hover); } .ar-crumb.cur { font-weight: 700; }
+.ar-sep { color: var(--dim-fg); padding: 0 1px; }
+.ar-search { width: 220px; flex: none; max-width: 45%; }
+.ar-lock { color: var(--dim-fg); display: grid; place-items: center; flex: none; padding: 0 4px; }
+
+.ar-head { display: grid; grid-template-columns: minmax(0, 1fr) 96px 130px 150px; border-bottom: 1px solid var(--border-s); padding: 0 12px 0 14px; background: var(--view-bg); }
+.ar-hc { border: 0; background: transparent; color: var(--dim-fg); font: inherit; font-weight: 700; font-size: 12px; text-align: left; padding: 7px 8px; cursor: pointer; display: flex; align-items: center; gap: 5px; border-radius: 6px; } .ar-hc:hover { background: var(--hover); } .ar-hc.on { color: inherit; }
+.ar-arrow { font-size: 8px; opacity: .7; }
+.ar-list { flex: 1; min-height: 0; overflow: auto; outline: none; padding: 0 6px 6px; }
+.ar-row { display: grid; grid-template-columns: minmax(0, 1fr) 96px 130px 150px; align-items: center; padding: 0 6px 0 8px; min-height: 38px; border-radius: 8px; cursor: default; user-select: none; }
+.ar-row:hover { background: var(--hover); } .ar-row.sel { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.ar-list:focus-visible, .ar:focus-visible { outline: none; }
+.ar-list:focus-visible .ar-row.sel { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.ar-c { padding: 0 8px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.ar-c.c-size, .ar-c.c-type, .ar-c.c-mtime { color: var(--dim-fg); font-variant-numeric: tabular-nums; }
+.ar-c.c-name { display: flex; align-items: center; gap: 10px; padding-left: 0; }
+.ar-ico { flex: none; display: grid; place-items: center; width: 24px; height: 24px; }
+.ar-nm { min-width: 0; display: flex; flex-direction: column; justify-content: center; line-height: 1.2; position: relative; }
+.ar-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.ar-loc { color: var(--dim-fg); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ar-enc { color: var(--dim-fg); position: absolute; right: -16px; top: 50%; transform: translateY(-50%); }
+.ar-none { padding: 46px 20px; text-align: center; color: var(--dim-fg); }
+.ar-status { padding: 6px 14px; font-size: 12px; color: var(--dim-fg); border-top: 1px solid var(--border-s); min-height: 30px; background: var(--hb-bg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ar-win.ar-narrow .ar-head, .ar-win.ar-narrow .ar-row { grid-template-columns: minmax(0, 1fr) 84px 0 0; }
+.ar-win.ar-narrow .c-type, .ar-win.ar-narrow .c-mtime { display: none; }
+
+.ar-busy { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: color-mix(in srgb, var(--view-bg) 78%, transparent); backdrop-filter: blur(2px); }
+.ar-bcard { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 260px; max-width: 80%; padding: 22px 28px; border-radius: 14px; background: var(--card-bg); box-shadow: 0 0 0 1px var(--border), 0 10px 30px rgba(0, 0, 0, .25); }
+.ar-btext { font-weight: 600; text-align: center; max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ar-bar { width: 100%; height: 6px; border-radius: 3px; background: var(--active); overflow: hidden; } .ar-bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .12s linear; }
+.ar-bbtns:empty { display: none; }
+.ar-win.ar-drop .ar::after { content: 'Drop files here'; position: absolute; inset: 8px; border: 2px dashed var(--accent); border-radius: 14px; display: grid; place-items: center; font-weight: 700; color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); pointer-events: none; z-index: 20; }
+
+/* dialogs */
+.ar-xdlg { display: flex; flex-direction: column; gap: 6px; min-width: min(380px, 78vw); margin-bottom: 6px; }
+.ar-lbl { font-size: 12px; font-weight: 700; color: var(--dim-fg); margin-top: 8px; }
+.ar-dest { width: 100%; }
+.ar-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.ar-chip { border: 0; border-radius: 14px; padding: 3px 11px; font: inherit; font-size: 12px; background: var(--btn-bg); color: inherit; cursor: pointer; } .ar-chip:hover { background: var(--btn-hover); }
+.ar-chk { display: flex; align-items: center; gap: 8px; margin-top: 8px; cursor: pointer; } .ar-chk input { accent-color: var(--accent); width: 16px; height: 16px; }
+.ar-seg { display: inline-flex; background: var(--btn-bg); border-radius: 9px; padding: 2px; gap: 2px; align-self: flex-start; flex-wrap: wrap; }
+.ar-seg button { border: 0; background: transparent; color: inherit; font: inherit; padding: 5px 13px; border-radius: 7px; cursor: pointer; } .ar-seg button:hover:not(:disabled) { background: var(--hover); } .ar-seg button.on { background: var(--accent); color: var(--accent-fg); } .ar-seg button:disabled { opacity: .4; cursor: default; }
+.ar-namerow { display: flex; align-items: center; gap: 6px; } .ar-namerow input { flex: 1; min-width: 0; } .ar-ext { color: var(--dim-fg); font-weight: 600; }
+.ar-note { font-size: 12px; color: var(--dim-fg); margin-top: 8px; }
+.ar-props { display: flex; flex-direction: column; gap: 2px; min-width: min(340px, 74vw); max-height: 360px; overflow: auto; }
+.ar-prow { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 10px; padding: 4px 0; font-size: 13px; } .ar-prow .k { color: var(--dim-fg); text-align: right; } .ar-prow .v { word-break: break-word; user-select: text; }
+.ar-errs { max-height: 220px; overflow: auto; font-size: 13px; display: flex; flex-direction: column; gap: 4px; margin-bottom: 6px; }
 
 /* ---- 45-capture.css ---- */
 /* ---- screenshot / screencast UI ---- */
@@ -683,6 +754,45 @@ body.ov-on .d-icon { visibility: hidden; }
 .vp-prog i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; transition: width .25s linear; }
 .vp-prog-t { opacity: .75; font-size: 13px; margin: 0 0 16px; font-variant-numeric: tabular-nums; }
 
+/* ---- 45-recorder.css ---- */
+/* Sound Recorder */
+.sr-win .win-body { display: flex; flex-direction: column; overflow: hidden; background: var(--view-bg); }
+.sr { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.sr-recbtn { gap: 7px; padding: 0 14px; border-radius: 18px; font-weight: 700; } .sr-recbtn svg { margin-left: -1px; }
+.sr-empty .sr-bigmic { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); margin-bottom: 4px; }
+.sr-errbtns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+.sr-busy .sr-spin { width: 38px; height: 38px; border-radius: 50%; border: 3.5px solid var(--active); border-top-color: var(--accent); animation: srspin .8s linear infinite; }
+@keyframes srspin { to { transform: rotate(360deg); } }
+
+.sr-list { flex: 1; min-height: 0; overflow: auto; padding: 14px 16px 22px; outline: none; }
+.sr-box { background: var(--card-bg); border-radius: 12px; box-shadow: 0 0 0 1px var(--border); overflow: hidden; max-width: 720px; margin: 0 auto; }
+.sr-row { border-top: 1px solid var(--border-s); cursor: default; } .sr-row:first-child { border-top: 0; }
+.sr-row:hover .sr-top { background: var(--hover); } .sr-row.open { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.sr-top { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 14px; min-height: 62px; }
+.sr-play { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--btn-bg); color: inherit; display: grid; place-items: center; flex: none; cursor: pointer; } .sr-play:hover { background: var(--btn-hover); }
+.sr-row.playing .sr-play { background: var(--accent); color: var(--accent-fg); }
+.sr-info { flex: 1; min-width: 0; } .sr-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sr-meta { font-size: 12px; color: var(--dim-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+.sr-dur { font-variant-numeric: tabular-nums; color: var(--dim-fg); font-weight: 600; flex: none; }
+.sr-more { width: 30px; height: 30px; border-radius: 50%; border: 0; background: transparent; color: var(--dim-fg); display: grid; place-items: center; flex: none; cursor: pointer; } .sr-more:hover { background: var(--hover); color: inherit; }
+.sr-ex { display: none; padding: 0 16px 12px 64px; } .sr-row.open .sr-ex { display: block; }
+.sr-pw { display: block; width: 100%; height: 54px; cursor: pointer; touch-action: none; }
+.sr-times { display: flex; justify-content: space-between; font-size: 12px; color: var(--dim-fg); font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+.sr-recview { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px 24px 30px; }
+.sr-state { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #e01b24; display: flex; align-items: center; gap: 8px; }
+.sr-state::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: currentColor; animation: recblink 1.2s ease-in-out infinite; }
+.sr-recview.paused .sr-state { color: var(--dim-fg); } .sr-recview.paused .sr-state::before { animation: none; }
+.sr-big { font-size: 64px; font-weight: 300; font-variant-numeric: tabular-nums; letter-spacing: -.01em; line-height: 1.05; }
+.sr-wave { width: 100%; max-width: 560px; height: 110px; display: block; }
+.sr-ctl { display: flex; gap: 34px; margin-top: 14px; align-items: flex-start; }
+.sr-cw { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; color: var(--dim-fg); font-weight: 600; }
+.sr-circ { width: 56px; height: 56px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; color: inherit; }
+.sr-circ.flat { background: var(--btn-bg); } .sr-circ.flat:hover { background: var(--btn-hover); }
+.sr-circ.stop { background: #e01b24; color: #fff; } .sr-circ.stop:hover { background: #f02a33; }
+.sr-prefs { display: flex; flex-direction: column; gap: 14px; min-width: 320px; margin: 6px 0 14px; }
+.sr-pref { display: flex; align-items: center; justify-content: space-between; gap: 18px; } .sr-pt { font-weight: 700; } .sr-ps { font-size: 12px; color: var(--dim-fg); }
+.tb-mic { display: inline-flex; align-items: center; gap: 3px; height: 100%; padding: 0 6px; color: #ff9c33; align-self: center; } .tb-mic i { width: 7px; height: 7px; border-radius: 50%; background: #ff9c33; display: block; }
+
 </style>
 </head>
 <body>
@@ -909,6 +1019,8 @@ const APP_TILES = {
   calendar: TILE('#ffffff', '#e6e6e8', '<rect x="9" y="11" width="30" height="28" rx="4" fill="#fff" stroke="#cfcfd4"/><path d="M9 15a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v5H9z" fill="#e95420"/><g fill="#8b8b92"><circle cx="16" cy="27" r="1.9"/><circle cx="24" cy="27" r="1.9"/><circle cx="32" cy="27" r="1.9"/><circle cx="16" cy="33" r="1.9"/><circle cx="24" cy="33" r="1.9"/></g><rect x="29.5" y="30.5" width="5" height="5" rx="1.8" fill="#e95420"/>'),
   help: TILE('#58a0ee', '#2a6fd0', '<circle cx="24" cy="24" r="14" fill="#fff"/><path d="M19.8 20.6a4.3 4.3 0 1 1 6.1 3.9c-1.4.7-1.9 1.5-1.9 3" fill="none" stroke="#2a6fd0" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="32.8" r="1.9" fill="#2a6fd0"/>'),
   'image-viewer': TILE('#8b6ae0', '#4c37b0', '<rect x="9" y="12" width="30" height="25" rx="3.5" fill="#fff"/><circle cx="19" cy="20" r="3.2" fill="#ffb74d"/><path d="M9 33l10-8 7 6 5-4 8 6v3.5a3.5 3.5 0 0 1-3.5 3.5h-23A3.5 3.5 0 0 1 9 36.5z" fill="#8b6ae0" opacity=".92"/>'),
+  'file-roller': TILE('#c8935a', '#8a5a2b', '<rect x="9" y="10" width="30" height="8" rx="2.2" fill="#fff"/><path d="M11 18h26v17a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3z" fill="#fff" fill-opacity=".92"/><path d="M24 10v26" stroke="#8a5a2b" stroke-width="2.4" stroke-dasharray="2.6 2.6"/><rect x="20.6" y="29" width="6.8" height="7.6" rx="2" fill="#8a5a2b"/>'),
+  'sound-recorder': TILE('#ff7a45', '#d8340f', '<rect x="19" y="8" width="10" height="19" rx="5" fill="#fff"/><path d="M13.5 22a10.5 10.5 0 0 0 21 0M24 32.5V38M18.5 38h11" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="34.5" cy="13.5" r="3.4" fill="#fff" opacity=".9"/>'),
   rhythmbox: TILE('#33343a', '#17181c', '<circle cx="24" cy="24" r="16.5" fill="#f5a623"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#fff" stroke-opacity=".3"/><path d="M21.2 31V18.3l8.8-1.9V27" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.6" cy="31" r="3" fill="#fff"/><circle cx="27.4" cy="27.2" r="3" fill="#fff"/>'),
   showtime: TILE('#34353a', '#17181b', '<circle cx="24" cy="24" r="14" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M20.5 17.5l11.5 6.5-11.5 6.5z" fill="#e95420"/>'),
   papers: TILE('#eef1f7', '#cdd6e8', '<path d="M14 8h14l8 8v24a1 1 0 0 1-1 1H14a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="#fff" stroke="#9aa8c4" stroke-width="1.4"/><path d="M28 8v8h8z" fill="#dde4f2"/><path d="M18 23h13M18 28h13M18 33h7" stroke="#5a78b8" stroke-width="2.2" stroke-linecap="round"/>'),
@@ -1208,8 +1320,8 @@ function fileKind(name, n) {
   if (['csv', 'ods', 'xlsx', 'tsv'].includes(e)) return 'sheet';
   if (e === 'pdf') return 'pdf';
   if (['mp3', 'ogg', 'oga', 'opus', 'wav', 'flac', 'm4a', 'm4b', 'aac', 'wma', 'ac3', 'aif', 'aiff', 'mka', 'weba'].includes(e)) return 'audio';
-  if (['mp4', 'mkv', 'webm', 'avi', 'mov'].includes(e)) return 'video';
-  if (['zip', 'tar', 'gz', 'xz', '7z', 'rar', 'deb'].includes(e)) return 'archive';
+  if (['mp4', 'm4v', 'mkv', 'webm', 'avi', 'mov', 'ogv', 'mpg', 'mpeg', 'm2v', '3gp', 'wmv', 'asf', 'flv', 'f4v', 'm2ts', 'mts', 'vob', 'divx', 'ogm', 'rm', 'rmvb'].includes(e)) return 'video';
+  if (['zip', 'tar', 'gz', 'tgz', 'taz', 'bz2', 'xz', 'zst', '7z', 'rar', 'deb', 'jar'].includes(e)) return 'archive';
   if (e === 'iso') return 'iso';
   return 'generic';
 }
@@ -2304,6 +2416,7 @@ function openPath(p) {
   else if (kind === 'pdf') WM.open('papers', { path: p });
   else if (kind === 'audio') WM.open('rhythmbox', { path: p });
   else if (kind === 'video') WM.open('showtime', { path: p });
+  else if (kind === 'archive' && !/\.(deb|iso)$/i.test(name)) WM.open('file-roller', { path: p });
   else if (isTextFile(name)) WM.open('text-editor', { path: p });
   else notify({ app: 'files', title: 'No app available', body: `Can’t open “${name}”: no application is installed for this file type.` });
 }
@@ -2903,6 +3016,7 @@ Apps.register({
   create(win, args) {
     let loc = args.path || HOME(), hist = [loc], hi = 0, view = Store.get('files.view', 'grid'), hidden = Store.get('files.hidden', false);
     let sel = new Set(), anchor = null, query = '', searching = false, editing = false, sort = { k: 'name', asc: true }, entries = [];
+    let thumbsOn = Store.get('files.thumbs', true), thumbGen = Thumbs.gen(), io = null;
     const trashRoot = () => FS.TRASH();
     const starred = () => Store.get('starred', []).filter(p => FS.node(p));
     const setStarred = (a) => Store.set('starred', a);
@@ -2966,11 +3080,49 @@ Apps.register({
         return dir * x.name.localeCompare(y.name, undefined, { numeric: true, sensitivity: 'base' });
       });
     }
-    const iconFor = (e, size) => e.node.t === 'd' ? folderIcon(folderKindFor(e.path), size) : (fileKind(e.name, e.node) === 'image' && FS.read(e.path) ? h('span.f-thumb', { style: { width: size - 8 + 'px', height: size - 8 + 'px', backgroundImage: `url("${FS.read(e.path)}")` } }) : fileTypeIcon(fileKind(e.name, e.node), size));
+    /* ---------- media thumbnails + durations (engine: 71-thumbs.js) ---------- */
+    const mediaKind = (e) => { if (!thumbsOn || !e.node || e.node.t !== 'f') return null; const k = fileKind(e.name, e.node); return k === 'video' || k === 'audio' ? k : null; };
+    const mediaUrl = (e) => { const u = FS.read(e.path); return Thumbs.usable(u) ? u : null; };
+    const mediaInfo = (e) => { const u = mediaKind(e) && mediaUrl(e); return u ? Thumbs.peek(u) : undefined; };
+    const needsThumb = (e) => !!(mediaKind(e) && mediaUrl(e) && !mediaInfo(e));
+    const durText = (e) => { const i = mediaInfo(e); return i && i.dur > 0 ? vpTime(i.dur) : ''; };
+    /* the picture (or the plain icon, until the picture is ready) plus, in the icon view, a length badge */
+    function mediaIco(e, size, kind, info) {
+      const list = size < 40, H = list ? 28 : size - 8, MW = list ? H : Math.round(H * 1.55), wrap = h('span.f-mwrap');
+      if (info && info.thumb) {
+        const sq = kind === 'audio' || list, ar = sq ? 1 : clamp(info.ar || 16 / 9, 0.4, 2.4), minW = Math.round(H * 0.9), w = sq ? H : Math.max(minW, Math.min(MW, Math.round(H * ar))), ht = sq ? H : Math.min(H, Math.round(w / ar));
+        wrap.append(h('span.f-thumb.f-mthumb.is-' + kind, { style: { width: w + 'px', height: (sq ? H : Math.max(ht, Math.round(H * 0.55))) + 'px', backgroundImage: `url("${info.thumb}")`, backgroundSize: sq || w >= H * ar - 1 ? 'cover' : 'contain' } }));
+      } else wrap.append(fileTypeIcon(kind, size));
+      if (!list && info && info.dur > 0) wrap.append(h('span.f-dur', vpTime(info.dur)));
+      return wrap;
+    }
+    const iconFor = (e, size) => {
+      if (e.node.t === 'd') return folderIcon(folderKindFor(e.path), size);
+      const mk = mediaKind(e); if (mk && mediaUrl(e)) return mediaIco(e, size, mk, mediaInfo(e));
+      return fileKind(e.name, e.node) === 'image' && FS.read(e.path) ? h('span.f-thumb', { style: { width: size - 8 + 'px', height: size - 8 + 'px', backgroundImage: `url("${FS.read(e.path)}")` } }) : fileTypeIcon(fileKind(e.name, e.node), size);
+    };
+    const itemData = (e) => needsThumb(e) ? { path: e.path, media: mediaKind(e) } : { path: e.path };
+    function applyThumb(path, info) {                   // a picture arrived: swap it in without redrawing the folder
+      const el = $(`[data-path="${CSS.escape(path)}"]`, scroller), e = entries.find(x => x.path === path); if (!el || !e) return;
+      delete el.dataset.media;
+      const slot = $('.f-ico, .f-lico', el); if (slot && slot.firstElementChild) slot.firstElementChild.replaceWith(mediaIco(e, view === 'grid' ? 64 : 24, info.kind, info));
+      const d = $('.f-col.dur', el); if (d) d.textContent = info.dur > 0 ? vpTime(info.dur) : '';
+      el.title = e.name + (info.dur > 0 ? ' · ' + vpTime(info.dur) : '') + (info.artist ? ' · ' + info.artist : '');
+    }
+    function watchThumbs() {                            // ask for pictures only for what is (nearly) on screen
+      const els = $$('[data-media]', scroller); if (!els.length || typeof IntersectionObserver === 'undefined') return;
+      io = new IntersectionObserver((list) => list.forEach(en => {
+        if (!en.isIntersecting) return; io && io.unobserve(en.target);
+        const e = entries.find(x => x.path === en.target.dataset.path), u = e && mediaUrl(e), mk = e && mediaKind(e); if (!u || !mk) return;
+        Thumbs.request({ url: u, name: e.name, kind: mk, mime: e.node.mime, gen: thumbGen }, (info) => applyThumb(e.path, info));
+      }), { root: scroller, rootMargin: '260px 0px' });
+      els.forEach(el => io.observe(el));
+    }
 
     /* ---------- render ---------- */
     function render(keepScroll) {
       const st = scroller.scrollTop;
+      thumbGen.alive = false; thumbGen = Thumbs.gen(); if (io) { io.disconnect(); io = null; }
       entries = sortEntries(listEntries());
       sel = new Set([...sel].filter(p => entries.some(e => e.path === p)));
       renderSide(); renderPath(); renderBars();
@@ -2981,21 +3133,23 @@ Apps.register({
       if (!entries.length) { scroller.append(emptyView()); updateNav(); return; }
       if (view === 'grid') {
         const g = h('div.f-grid');
-        entries.forEach(e => g.append(h('div.f-item', { class: sel.has(e.path) ? 'sel' : '', draggable: true, dataset: { path: e.path }, role: 'option', 'aria-selected': sel.has(e.path), title: e.name },
+        entries.forEach(e => g.append(h('div.f-item', { class: sel.has(e.path) ? 'sel' : '', draggable: true, dataset: itemData(e), role: 'option', 'aria-selected': sel.has(e.path), title: e.name + (durText(e) ? ' · ' + durText(e) : '') },
           h('div.f-ico', iconFor(e, 64), star.has(e.path) ? h('span.f-star', ic('star', 12)) : null), h('div.f-name', e.name))));
         scroller.append(g);
       } else {
-        const showWhere = searching || loc === 'trash:///' || loc === 'recent:///' || loc === 'starred:///';
+        const showWhere = searching || loc === 'trash:///' || loc === 'recent:///' || loc === 'starred:///', showDur = entries.some(e => mediaKind(e));
         const hd = h('div.f-row.f-head', h('button.f-col.name', { type: 'button', onclick: () => setSort('name') }, 'Name', sortArrow('name')), h('button.f-col.size', { type: 'button', onclick: () => setSort('size') }, 'Size', sortArrow('size')),
+          showDur ? h('div.f-col.dur', 'Duration') : null,
           showWhere ? h('div.f-col.where', loc === 'trash:///' ? 'Original Location' : 'Location') : null,
           h('button.f-col.mtime', { type: 'button', onclick: () => setSort('mtime') }, loc === 'trash:///' ? 'Deleted' : loc === 'recent:///' ? 'Accessed' : 'Modified', sortArrow('mtime')));
         const lst = h('div.f-list', hd);
-        entries.forEach(e => lst.append(h('div.f-row.f-entry', { class: sel.has(e.path) ? 'sel' : '', draggable: true, dataset: { path: e.path }, role: 'option', 'aria-selected': sel.has(e.path) },
+        entries.forEach(e => lst.append(h('div.f-row.f-entry', { class: sel.has(e.path) ? 'sel' : '', draggable: true, dataset: itemData(e), role: 'option', 'aria-selected': sel.has(e.path) },
           h('div.f-col.name', h('span.f-lico', iconFor(e, 24)), h('span.f-nm', e.name), star.has(e.path) ? ic('star', 12, 'f-lstar') : null), h('div.f-col.size', e.node.t === 'd' ? (FS.sizeOf(e.node) + (FS.sizeOf(e.node) === 1 ? ' item' : ' items')) : fmtBytes(FS.sizeOf(e.node))),
+          showDur ? h('div.f-col.dur', durText(e)) : null,
           showWhere ? h('div.f-col.where', e.where || '') : null, h('div.f-col.mtime', fmtDate(e.date || e.node.m)))));
         scroller.append(lst);
       }
-      scroller.scrollTop = keepScroll ? st : 0; updateNav(); updateSelInfo();
+      scroller.scrollTop = keepScroll ? st : 0; updateNav(); updateSelInfo(); watchThumbs();
     }
     const sortArrow = (k) => sort.k === k ? ic(sort.asc ? 'chev-u' : 'chev-d', 12) : null;
     function setSort(k) { if (sort.k === k) sort.asc = !sort.asc; else { sort.k = k; sort.asc = true; } render(true); }
@@ -3100,9 +3254,20 @@ Apps.register({
     function toggleStar(es) { const cur = new Set(starred()); const all = es.every(e => cur.has(e.path)); es.forEach(e => all ? cur.delete(e.path) : cur.add(e.path)); setStarred([...cur]); render(true); }
     function properties(e) {
       const rows = [['Type', e.node.t === 'd' ? 'Folder' : (fileKind(e.name, e.node) + ' file').replace(/^./, c => c.toUpperCase())], ['Size', e.node.t === 'd' ? FS.sizeOf(e.node) + ' items' : fmtBytes(FS.sizeOf(e.node)) + ' (' + FS.sizeOf(e.node).toLocaleString() + ' bytes)'], ['Location', FS.split(e.path)[0].replace(HOME(), '~') || '/'], ['Modified', new Date(e.node.m).toLocaleString('en-GB')]];
-      win.dialog({ title: e.name, body: h('div.props', h('div.props-ico', iconFor(e, 72)), h('table', rows.map(([a, b]) => h('tr', h('th', a), h('td', b))))), buttons: [{ label: 'Close', kind: 'suggested', value: 'ok' }] });
+      const tbl = h('table', rows.map(([a, b]) => h('tr', h('th', a), h('td', b)))), ico = h('div.props-ico', iconFor(e, 72));
+      const mk = mediaKind(e), url = mk && mediaUrl(e);
+      if (url) {                                        // length, size in pixels, tags: they arrive a moment after the dialog opens
+        const add = (a, b) => b && tbl.append(h('tr.props-media', h('th', a), h('td', b)));
+        Thumbs.request({ url, name: e.name, kind: mk, mime: e.node.mime }, (i) => {
+          if ($('.props-media', tbl)) return;
+          add('Duration', i.dur > 0 && vpTime(i.dur)); add('Resolution', i.w && i.h && i.w + ' × ' + i.h);
+          add('Title', i.title); add('Artist', i.artist); add('Album', i.album);
+          if (i.thumb) ico.replaceChildren(mediaIco(e, 72, mk, i));
+        });
+      }
+      win.dialog({ title: e.name, body: h('div.props', ico, tbl), buttons: [{ label: 'Close', kind: 'suggested', value: 'ok' }] });
     }
-    function openWith(e, app) { if (app === 'text-editor') WM.open('text-editor', { path: e.path }); else if (app === 'image-viewer') WM.open('image-viewer', { path: e.path }); else if (app === 'firefox') WM.open('firefox', { url: 'file://' + e.path }); }
+    function openWith(e, app) { if (app === 'text-editor') WM.open('text-editor', { path: e.path }); else if (app === 'image-viewer') WM.open('image-viewer', { path: e.path }); else if (app === 'firefox') WM.open('firefox', { url: 'file://' + e.path }); else if (app === 'file-roller') WM.open('file-roller', { path: e.path }); }
 
     /* ---------- menus ---------- */
     function itemMenu(e, ev) {
@@ -3110,11 +3275,13 @@ Apps.register({
       if (loc === 'trash:///') { items.push({ label: 'Restore From Trash', action: restoreSel }, { label: 'Delete Permanently', danger: true, action: deleteForever }, { sep: true }, { label: 'Properties', disabled: !one, shortcut: 'Alt+Enter', action: () => one && properties(one) }); }
       else {
         items.push({ label: 'Open', action: () => es.forEach(openEntry) });
-        if (one && one.node.t === 'f') items.push({ label: 'Open With…', submenu: [{ label: 'Text Editor', action: () => openWith(one, 'text-editor') }, { label: 'Image Viewer', action: () => openWith(one, 'image-viewer') }, { label: 'Firefox', action: () => openWith(one, 'firefox') }] });
+        if (one && one.node.t === 'f') items.push({ label: 'Open With…', submenu: [{ label: 'Text Editor', action: () => openWith(one, 'text-editor') }, { label: 'Image Viewer', action: () => openWith(one, 'image-viewer') }, { label: 'Firefox', action: () => openWith(one, 'firefox') }, ...(AR_NAME_RE.test(one.name) ? [{ label: 'Archive Manager', action: () => openWith(one, 'file-roller') }] : [])] });
         if (one && one.node.t === 'd') items.push({ label: 'Open in New Window', action: () => WM.open('files', { path: one.path }) }, { label: 'Open in Terminal', action: () => WM.open('terminal', { cwd: one.path }) });
+        const aui = { dialog: (o) => win.dialog(o), toast: (t, o) => win.toast(t, o), progress: null, cancel: () => false }, arcs = es.filter(x => x.node.t === 'f' && AR_NAME_RE.test(x.name));
+        if (arcs.length && arcs.length === es.length) items.push({ sep: true }, { label: 'Extract Here', action: async () => { for (const x of arcs) await ArcOps.extractHere(x.path, aui); } }, { label: 'Extract To…', disabled: !one, action: () => one && ArcOps.extractTo(one.path, aui) });
         items.push({ sep: true }, { label: 'Cut', icon: 'cut', shortcut: 'Ctrl+X', action: () => clipSel('cut') }, { label: 'Copy', icon: 'copy', shortcut: 'Ctrl+C', action: () => clipSel('copy') });
         if (one && one.node.t === 'd') items.push({ label: 'Paste Into Folder', disabled: !FilesClip.paths.length, action: () => pasteInto(one.path) });
-        items.push({ sep: true }, { label: 'Rename…', shortcut: 'F2', disabled: !one, action: () => one && renameEntry(one) }, { label: 'Move to Trash', icon: 'trash', shortcut: 'Delete', action: () => trashPaths([...sel]) }, { sep: true },
+        items.push({ sep: true }, { label: 'Rename…', shortcut: 'F2', disabled: !one, action: () => one && renameEntry(one) }, { label: 'Move to Trash', icon: 'trash', shortcut: 'Delete', action: () => trashPaths([...sel]) }, { sep: true }, { label: 'Compress…', action: () => ArcOps.compress(es.map(x => x.path), aui) }, { sep: true },
           { label: es.every(x => starred().includes(x.path)) ? 'Remove from Starred' : 'Add to Starred', icon: 'star', action: () => toggleStar(es) }, { label: 'Properties', shortcut: 'Alt+Enter', disabled: !one, action: () => one && properties(one) });
       }
       showMenu(ev.clientX, ev.clientY, items);
@@ -3127,10 +3294,11 @@ Apps.register({
         { label: 'Paste', icon: 'paste', shortcut: 'Ctrl+V', disabled: !FilesClip.paths.length, action: () => pasteInto(loc) }, { label: 'Select All', shortcut: 'Ctrl+A', action: selectAll }, { sep: true },
         { label: 'Open in Terminal', action: () => WM.open('terminal', { cwd: loc }) }, { label: 'Show Hidden Files', checked: hidden, shortcut: 'Ctrl+H', action: toggleHidden }]);
     }
-    function viewMenu(ev) { const r = ev.currentTarget.getBoundingClientRect(); showMenu(r.left - 80, r.bottom + 6, [{ label: 'Icon View', checked: view === 'grid', shortcut: 'Ctrl+1', action: () => setView('grid') }, { label: 'List View', checked: view === 'list', shortcut: 'Ctrl+2', action: () => setView('list') }, { sep: true }, { label: 'Sort by Name', checked: sort.k === 'name', action: () => setSort2('name') }, { label: 'Sort by Size', checked: sort.k === 'size', action: () => setSort2('size') }, { label: 'Sort by Modified', checked: sort.k === 'mtime', action: () => setSort2('mtime') }]); }
+    function viewMenu(ev) { const r = ev.currentTarget.getBoundingClientRect(); showMenu(r.left - 80, r.bottom + 6, [{ label: 'Icon View', checked: view === 'grid', shortcut: 'Ctrl+1', action: () => setView('grid') }, { label: 'List View', checked: view === 'list', shortcut: 'Ctrl+2', action: () => setView('list') }, { sep: true }, { label: 'Sort by Name', checked: sort.k === 'name', action: () => setSort2('name') }, { label: 'Sort by Size', checked: sort.k === 'size', action: () => setSort2('size') }, { label: 'Sort by Modified', checked: sort.k === 'mtime', action: () => setSort2('mtime') }, { sep: true }, { label: 'Thumbnails and Durations', checked: thumbsOn, action: toggleThumbs }]); }
     function mainMenu(ev) { const r = ev.currentTarget.getBoundingClientRect(); showMenu(r.right - 210, r.bottom + 6, [{ label: 'New Window', shortcut: 'Ctrl+N', action: () => WM.open('files', { path: loc }) }, { sep: true }, { label: 'Show Hidden Files', checked: hidden, shortcut: 'Ctrl+H', action: toggleHidden }, { sep: true }, { label: 'Help', shortcut: 'F1', action: () => WM.open('help') }, { label: 'About Files', action: () => win.dialog({ title: 'Files', icon: appIcon('files', 64), body: 'Version 50.0\nThe GNOME file manager — replica running in your browser.', buttons: [{ label: 'Close', kind: 'suggested', value: 'ok' }] }) }]); }
     function setView(v) { view = v; Store.set('files.view', v); render(true); }
     function setSort2(k) { sort.k = k; sort.asc = true; render(true); }
+    function toggleThumbs() { thumbsOn = !thumbsOn; Store.set('files.thumbs', thumbsOn); render(true); }
     function toggleHidden() { hidden = !hidden; Store.set('files.hidden', hidden); render(true); }
     function selectAll() { sel = new Set(entries.map(e => e.path)); render(true); scroller.focus(); }
 
@@ -3204,7 +3372,8 @@ Apps.register({
     const off = FS.onChange((p) => { clearTimeout(win._ft); win._ft = setTimeout(() => { if (!win.closing) render(true); }, 60); });
     render();
     setTimeout(() => scroller.focus({ preventScroll: true }), 50);
-    return { onOpen(a) { if (a.path) go(a.path); }, toggleHidden, destroy() { off(); }, onFocus() { scroller.focus({ preventScroll: true }); } };
+    win.files = { get entries() { return entries; }, get thumbsOn() { return thumbsOn; }, toggleThumbs, go, setView };
+    return { onOpen(a) { if (a.path) go(a.path); }, toggleHidden, destroy() { off(); thumbGen.alive = false; if (io) io.disconnect(); }, onFocus() { scroller.focus({ preventScroll: true }); } };
   },
 });
 const FilesDrag = { paths: null, win: null };
@@ -3570,6 +3739,187 @@ def('sl', async (c) => {
 def('matrix', (c) => c.out('Wake up, Neo…\n'), true);
 def('lspci', (c) => c.out('00:00.0 Host bridge: Intel Corporation Device 9b61\n00:02.0 VGA compatible controller: Intel Corporation Graphics\n02:00.0 Network controller: Intel Corporation Wi-Fi 6 AX201\n03:00.0 Non-Volatile memory controller: Samsung Electronics NVMe SSD Controller\n'));
 def('lsusb', (c) => c.out('Bus 001 Device 002: ID 8087:0026 Intel Corp. AX201 Bluetooth\nBus 001 Device 003: ID 046d:c52b Logitech, Inc. Unifying Receiver\nBus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub\n'));
+
+/* ---- 71-thumbs.js ---- */
+'use strict';
+/* =====================================================================
+   Thumbs — poster frames, cover art and durations for the Files app
+
+   request({ url, name, kind: 'video'|'audio', mime, gen }, cb)  ->  cb(info) when it is known
+   peek(url)                                                      ->  info, if it is already known
+
+   info = { kind, thumb: blob-URL | null, ar (width / height), dur (seconds, 0 = unknown),
+            w, h, title, artist, album, fail }
+
+   video   the browser plays it: a hidden <video> is seeked a little way in (and again if that
+           frame is black) and one frame is drawn to a small JPEG.
+           the browser cannot play it (AVI, FLV, WMV, MPEG, odd codecs): the embedded ffmpeg is
+           asked for the length and one frame instead (Convert.grab).
+   audio   the cover art and the length come from the tags (RBT), or from the Rhythmbox library
+           when the file is one of its songs; the length is read from an <audio> element or, for
+           WMA / AC3 and friends, the converter, when the tags do not say.
+
+   Work is lazy (Files only asks for what scrolls into view), results are remembered by
+   content (renaming, moving or copying a file costs nothing), and a window that navigates
+   away withdraws its requests so a new folder is never stuck behind the old one.
+   ===================================================================== */
+const Thumbs = (() => {
+  const cache = new Map(), pending = new Map();
+  const MAX_CACHE = 600;
+
+  const usable = (u) => typeof u === 'string' && (u.startsWith('blob:') ? u.length > 12 : u.startsWith('data:') && u.indexOf(',') > 4 && u.length - u.indexOf(',') > 12);
+  function keyOf(u) {
+    if (u.charCodeAt(0) === 98) return u;                    // blob:… is already unique
+    const n = u.length, step = Math.max(1, Math.floor(n / 2048)); let x = 2166136261 >>> 0;   // data:… -> length + a sampled hash
+    for (let i = 0; i < Math.min(n, 512); i++) { x ^= u.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; }
+    for (let i = 512; i < n; i += step) { x ^= u.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; }
+    for (let i = Math.max(512, n - 256); i < n; i++) { x ^= u.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; }
+    return 'd' + n + '.' + x.toString(36);
+  }
+  const peek = (u) => (usable(u) ? cache.get(keyOf(u)) : undefined);
+
+  /* ---------- small helpers ---------- */
+  const toBlobURL = (c, q) => new Promise((res) => c.toBlob((b) => res(b ? URL.createObjectURL(b) : null), 'image/jpeg', q || 0.82));
+  const luma = (src, sw, sh) => {                             // average brightness 0..255 of a picture or video frame
+    const c = document.createElement('canvas'); c.width = 16; c.height = 9; const g = c.getContext('2d', { willReadFrequently: true });
+    try { g.drawImage(src, 0, 0, sw || src.width, sh || src.height, 0, 0, 16, 9); const d = g.getImageData(0, 0, 16, 9).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i] * 0.2126 + d[i + 1] * 0.7152 + d[i + 2] * 0.0722; return s / (d.length / 4); } catch (e) { return 128; }
+  };
+  async function fileOf(j) {
+    const b = await (await fetch(j.url)).blob();
+    return new File([b], j.name, { type: b.type && b.type !== 'application/octet-stream' ? b.type : (j.mime || '') });
+  }
+  async function squareThumb(blob, size) {                    // cover art -> centred square JPEG
+    const u = URL.createObjectURL(blob);
+    try {
+      const im = new Image(); im.src = u; await im.decode();
+      const s = Math.min(im.naturalWidth, im.naturalHeight); if (!s) return null;
+      const c = document.createElement('canvas'); c.width = c.height = Math.min(size || 192, s); const g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, 0, 0, c.width, c.height);
+      return await toBlobURL(c, 0.85);
+    } finally { URL.revokeObjectURL(u); }
+  }
+  function elementDuration(file, tag) {                        // length via a media element, 0 if it cannot tell
+    return new Promise((res) => {
+      const u = URL.createObjectURL(file), el = document.createElement(tag); let done = false;
+      const end = (d) => { if (done) return; done = true; clearTimeout(tm); el.onloadedmetadata = el.onerror = null; try { el.removeAttribute('src'); el.load(); } catch (e) { } URL.revokeObjectURL(u); res(isFinite(d) && d > 0 ? d : 0); };
+      const tm = setTimeout(() => end(0), 5000);
+      el.preload = 'metadata'; el.muted = true; el.onloadedmetadata = () => end(el.duration); el.onerror = () => end(0); el.src = u;
+    });
+  }
+  const haveConverter = () => typeof Convert !== 'undefined' && Convert.available();
+
+  /* ---------- video the browser can play ---------- */
+  function videoFrame(file) {
+    return new Promise((resolve) => {
+      const src = URL.createObjectURL(file), v = document.createElement('video'), spots = [0.1, 0.4, 0.7], cands = [];
+      let done = false, closing = false, tries = 0, tm = 0;
+      const meta = () => ({ dur: isFinite(v.duration) ? v.duration : 0, w: v.videoWidth | 0, h: v.videoHeight | 0 });
+      const end = (r) => { if (done) return; done = true; clearTimeout(tm); v.onloadedmetadata = v.onloadeddata = v.onseeked = v.onerror = null; try { v.removeAttribute('src'); v.load(); } catch (e) { } URL.revokeObjectURL(src); resolve(r); };
+      const arm = (ms) => { clearTimeout(tm); tm = setTimeout(() => finish(), ms); };
+      const finish = async () => {
+        if (done || closing) return; closing = true; const m = meta(); clearTimeout(tm);
+        if (!cands.length) return end(Object.assign(m, { url: null }));
+        cands.sort((a, b) => b.l - a.l); const url = await toBlobURL(cands[0].c, 0.8);
+        end(Object.assign(m, { url, tw: cands[0].c.width, th: cands[0].c.height }));
+      };
+      const capture = () => {
+        if (done || closing) return;
+        const sc = Math.min(1, 256 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement('canvas');
+        c.width = Math.max(2, Math.round(v.videoWidth * sc)); c.height = Math.max(2, Math.round(v.videoHeight * sc));
+        try { c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); cands.push({ c, l: luma(c) }); } catch (e) { return finish(); }
+        if (cands[cands.length - 1].l < 14 && ++tries < spots.length) return go();     // black frame (fade-in, title card…): look somewhere else
+        finish();
+      };
+      const go = () => {
+        const d = v.duration, t = isFinite(d) && d > 0 ? Math.min(d * spots[tries], Math.max(0, d - 0.3)) : 0.4;
+        arm(5000); if (t < 0.05 || Math.abs(v.currentTime - t) < 0.02) return capture();
+        try { v.currentTime = t; } catch (e) { finish(); }
+      };
+      v.muted = true; v.preload = 'auto'; v.playsInline = true;
+      v.onerror = () => end(null);
+      v.onloadedmetadata = () => { arm(5000); if (!v.videoWidth) end(Object.assign(meta(), { url: null })); };
+      v.onloadeddata = () => { if (v.videoWidth) go(); };
+      v.onseeked = () => capture();
+      arm(8000); v.src = src;
+    });
+  }
+
+  /* ---------- the jobs ---------- */
+  function lane(max) {
+    const q = []; let n = 0;
+    const pump = () => {
+      while (n < max && q.length) {
+        const j = q.shift();
+        if (!j.waiters.some(w => !w.gen || w.gen.alive)) { pending.delete(j.key); continue; }   // everyone who asked has moved on
+        n++; Promise.resolve().then(() => j.run()).catch(() => { }).then(() => { n--; pump(); });
+      }
+    };
+    return { add(j) { q.push(j); pump(); } };
+  }
+  const light = lane(3), heavy = lane(1);
+
+  function finish(j, info) {
+    info.kind = j.kind;
+    if (cache.size >= MAX_CACHE) cache.delete(cache.keys().next().value);
+    cache.set(j.key, info); pending.delete(j.key);
+    j.waiters.forEach(w => { if (!w.gen || w.gen.alive) { try { w.cb(info); } catch (e) { } } });
+  }
+  const blank = () => ({ thumb: null, ar: 16 / 9, dur: 0, w: 0, h: 0, title: '', artist: '', album: '', fail: true });
+
+  async function runVideo(j, stage2) {
+    const file = j.file || (j.file = await fileOf(j));
+    if (!stage2) {
+      const r = await videoFrame(file).catch(() => null);
+      if (r && r.url) return finish(j, { thumb: r.url, ar: r.tw / r.th, dur: r.dur, w: r.w, h: r.h, title: '', artist: '', album: '' });
+      j.partial = r;                                           // maybe the length is known even without a frame
+      if (haveConverter()) { heavy.add({ key: j.key, waiters: j.waiters, run: () => runVideo(j, true).catch(() => finish(j, blank())) }); return; }
+      return finish(j, Object.assign(blank(), r ? { dur: r.dur, w: r.w, h: r.h, fail: false } : {}));
+    }
+    let g = null, at = 0.1;
+    for (let k = 0; k < 2; k++) {
+      try { g = await Convert.grab(file, { at }); } catch (e) { g = null; break; }
+      if (!g || !g.blob) break;
+      const u = URL.createObjectURL(g.blob), im = new Image(); im.src = u;
+      try { await im.decode(); const l = luma(im, im.naturalWidth, im.naturalHeight); URL.revokeObjectURL(u); if (l >= 14 || k) break; at = 0.4; } catch (e) { URL.revokeObjectURL(u); break; }
+    }
+    if (g && g.blob) { const ar = g.w && g.h ? g.w / g.h : 16 / 9; return finish(j, { thumb: URL.createObjectURL(g.blob), ar, dur: g.dur || (j.partial && j.partial.dur) || 0, w: g.w, h: g.h, title: g.title, artist: g.artist, album: g.album }); }
+    const p = j.partial || {};
+    finish(j, Object.assign(blank(), { dur: (g && g.dur) || p.dur || 0, w: (g && g.w) || p.w || 0, h: (g && g.h) || p.h || 0, fail: !(g && g.dur) && !p.dur }));
+  }
+
+  async function runAudio(j, stage2) {
+    if (!stage2) {
+      const info = { thumb: null, ar: 1, dur: 0, w: 0, h: 0, title: '', artist: '', album: '' }; let cover = null;
+      const rb = typeof RBLib !== 'undefined' && RBLib.tracks.find(t => t.url === j.url);
+      if (rb) { Object.assign(info, { dur: rb.dur || 0, title: rb.title || '', artist: rb.artist || '', album: rb.album || '' }); cover = rb.coverBlob; }
+      if (!rb || !info.dur) {
+        const file = j.file || (j.file = await fileOf(j));
+        if (!rb && typeof RBT !== 'undefined') { const tg = await RBT.read(file).catch(() => ({})); Object.assign(info, { dur: tg.dur || 0, title: tg.title || '', artist: tg.artist || '', album: tg.album || '' }); if (tg.pic && tg.pic.data) cover = new Blob([tg.pic.data], { type: tg.pic.mime || 'image/jpeg' }); }
+        if (!info.dur) info.dur = await elementDuration(file, 'audio');
+      }
+      if (cover) { try { info.thumb = await squareThumb(cover); } catch (e) { } }
+      if (!info.dur && haveConverter()) { j.info = info; heavy.add({ key: j.key, waiters: j.waiters, run: () => runAudio(j, true).catch(() => finish(j, blank())) }); return; }
+      return finish(j, info);
+    }
+    const info = j.info;
+    try { const g = await Convert.grab(j.file, { probeOnly: true }); info.dur = g.dur || 0; info.title = info.title || g.title; info.artist = info.artist || g.artist; info.album = info.album || g.album; } catch (e) { }
+    info.fail = !info.dur && !info.thumb;
+    finish(j, info);
+  }
+
+  /* ---------- API ---------- */
+  function request(o, cb) {
+    if (!o || !usable(o.url) || (o.kind !== 'video' && o.kind !== 'audio')) return;
+    const key = keyOf(o.url), hit = cache.get(key);
+    if (hit) { Promise.resolve().then(() => { if (!o.gen || o.gen.alive) cb(hit); }); return; }
+    let j = pending.get(key);
+    if (j) { j.waiters.push({ cb, gen: o.gen }); return; }
+    j = { key, url: o.url, name: o.name || 'file', kind: o.kind, mime: o.mime || '', waiters: [{ cb, gen: o.gen }], file: null, run: null };
+    j.run = () => (j.kind === 'video' ? runVideo(j, false) : runAudio(j, false)).catch(() => finish(j, blank()));
+    pending.set(key, j); light.add(j);
+  }
+  return { request, peek, usable, gen: () => ({ alive: true }), get size() { return cache.size; }, clear() { cache.clear(); } };
+})();
 
 /* ---- 72-script.js ---- */
 'use strict';
@@ -6250,6 +6600,9 @@ mp('free', 1, { title: 'User Commands', src: 'procps-ng', date: '2025-10-08', de
 mp('diff', 1, { ...CU, src: 'GNU diffutils 3.12', date: 'April 2025', desc: 'compare files line by line', syn: ['diff [OPTION]... FILES'], sections: [['DESCRIPTION', ['Compare FILES line by line.', ['-q, --brief', 'report only when files differ'], ['-u, -U NUM, --unified[=NUM]', 'output NUM (default 3) lines of unified context'], ['-y, --side-by-side', 'output in two columns'], ['-i, --ignore-case', 'ignore case differences in file contents'], ['-r, --recursive', 'recursively compare any subdirectories found']]]] });
 mp('tar', 1, { src: 'GNU tar 1.35', date: 'February 2026', desc: 'an archiving utility', syn: ['tar -c [-f ARCHIVE] [OPTIONS] [FILE...]', 'tar -x [-f ARCHIVE] [OPTIONS] [MEMBER...]', 'tar -t [-f ARCHIVE] [OPTIONS] [MEMBER...]'], sections: [['DESCRIPTION', ['GNU tar is an archiving program designed to store multiple files in a single file (an archive), and to manipulate such archives.', ['-c, --create', 'Create a new archive.'], ['-x, --extract, --get', 'Extract files from an archive.'], ['-t, --list', 'List the contents of an archive.'], ['-f, --file=ARCHIVE', 'Use archive file or device ARCHIVE.'], ['-v, --verbose', 'Verbosely list files processed.'], ['-z, --gzip', 'Filter the archive through gzip(1).'], ['-C, --directory=DIR', 'Change to DIR before performing any operations.']]], ['EXAMPLES', [{ pre: 'tar -czf backup.tar.gz Documents\ntar -xzf backup.tar.gz -C /tmp\ntar -tf backup.tar.gz' }]]] });
 mp('gzip', 1, { src: '', date: '', desc: 'compress or expand files', syn: ['gzip [ -acdfhklLnNrtvV19 ] [-S suffix] [ name ...  ]', 'gunzip [ -acfhklLnNrtvV ] [-S suffix] [ name ...  ]'], sections: [['DESCRIPTION', ['Gzip reduces the size of the named files using Lempel-Ziv coding (LZ77).  Whenever possible, each file is replaced by one with the extension .gz.', ['-d, --decompress', 'Decompress.'], ['-k, --keep', 'Keep (don\'t delete) input files during compression or decompression.'], ['-1 ... -9', 'Regulate the speed of compression: -1 is fastest, -9 is slowest.']]]] });
+mp('unzip', 1, { src: 'Info-ZIP', date: '20 April 2009', desc: 'list, test and extract compressed files in a ZIP archive', syn: ['unzip [-Z] [-cflptTuvz[abjnoqsCDKLMUVWX$/:^]] file[.zip] [file(s) ...] [-x xfile(s) ...] [-d exdir]'], sections: [['DESCRIPTION', ['unzip will list, test, or extract files from a ZIP archive, commonly found on MS-DOS systems.  The default behavior (with no options) is to extract into the current directory (and subdirectories below it) all files from the specified ZIP archive.', ['-l', 'List archive files (short format).  The names, uncompressed file sizes and modification dates and times of the specified files are printed.'], ['-t', 'Test archive files.  This option extracts each specified file in memory and compares the CRC (cyclic redundancy check) with the original file\'s stored CRC value.'], ['-p', 'Extract files to pipe (stdout).  Nothing but the file data is sent to stdout.'], ['-d exdir', 'An optional directory to which to extract files.'], ['-n', 'Never overwrite existing files.'], ['-o', 'Overwrite existing files without prompting.'], ['-q', 'Perform operations quietly.'], ['-P password', 'Use password to decrypt encrypted zipfile entries (if any).  THIS IS INSECURE!']]]] });
+mp('zip', 1, { src: 'Info-ZIP', date: 'v3.0 of 8 May 2008', desc: 'package and compress (archive) files', syn: ['zip [-aABcdDeEfFghjklLmoqrRSTuvVwXyYzJ@$] [--longoption ...] [-b path] [-n suffixes] [-t date] [-tt date] [zipfile [file ...]] [-xi list]'], sections: [['DESCRIPTION', ['zip is a compression and file packaging utility for Unix, VMS, MSDOS, OS/2, Windows 9x/NT/XP, Minix, Atari, Macintosh, Amiga, and Acorn RISC OS.  If the zipfile already exists, its entries are added to or replaced.', ['-r', 'Travel the directory structure recursively.'], ['-j', 'Store just the name of a saved file (junk the path), and do not store directory names.'], ['-q', 'Quiet mode; eliminate informational messages and comment prompts.'], ['-P password', 'Use password to encrypt zipfile entries (if any).  THIS IS INSECURE!'], ['-d', 'Remove (delete) entries from a zip archive.'], ['-0 ... -9', 'Regulate the speed of compression: -0 stores only, -9 is slowest.']]]] });
+mp('file-roller', 1, { title: 'User Commands', src: 'File Roller', date: '', desc: 'create and modify an archive', syn: ['file-roller [OPTION...] [FILE...]'], sections: [['DESCRIPTION', ['File Roller is the GNOME archive manager (Archive Manager).  It opens ZIP, TAR, TAR.GZ and GZ archives.', ['-h, --extract-here', 'Extract the contents of the archives in the archive folder and quit the program.'], ['-f, --extract-to=FOLDER', 'Extract the contents of the archives in the specified folder and quit the program.']]]] });
 mp('curl', 1, { title: 'curl Manual', src: 'curl 8.14.1', date: 'November 2026', desc: 'transfer a URL', syn: ['curl [options / URLs]'], sections: [['DESCRIPTION', ['curl is a tool for transferring data from or to a server using URLs.  It supports these protocols: DICT, FILE, FTP, FTPS, GOPHER, GOPHERS, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, MQTT, POP3, POP3S, RTMP, RTSP, SCP, SFTP, SMB, SMBS, SMTP, SMTPS, TELNET, TFTP, WS and WSS.', ['-o, --output <file>', 'Write output to <file> instead of stdout.'], ['-O, --remote-name', 'Write output to a local file named like the remote file we get.'], ['-L, --location', 'Follow HTTP redirects.'], ['-s, --silent', 'Silent or quiet mode.'], ['-I, --head', 'Fetch the headers only!'], ['-X, --request <method>', 'Change the method to use when starting the transfer.'], ['-H, --header <header/@file>', 'Extra header to include in information sent.']]]] });
 mp('ssh', 1, { src: 'OpenSSH 10.0', date: '', desc: 'OpenSSH remote login client', syn: ['ssh [-46AaCfGgKkMNnqsTtVvXxYy] [-B bind_interface] [-b bind_address] [-c cipher_spec] [-D [bind_address:]port] [-i identity_file] [-J destination] [-L address] [-l login_name] [-o option] [-p port] [-R address] destination [command [argument ...]]'], sections: [['DESCRIPTION', ['ssh (SSH client) is a program for logging into a remote machine and for executing commands on a remote machine.  It is intended to provide secure encrypted communications between two untrusted hosts over an insecure network.', ['-i identity_file', 'Selects a file from which the identity (private key) for public key authentication is read.'], ['-p port', 'Port to connect to on the remote host.'], ['-L [bind_address:]port:host:hostport', 'Specifies that connections to the given TCP port on the local host are to be forwarded to the given host and port on the remote side.']]]] });
 mp('ping', 8, { title: 'iputils', src: 'iputils 20250605', date: '', desc: 'send ICMP ECHO_REQUEST to network hosts', syn: ['ping [-aAbBdDfhLnOqrRUvV46] [-c count] [-i interval] [-I interface] [-s packetsize] [-t ttl] [-W timeout] destination'], sections: [['DESCRIPTION', ['ping uses the ICMP protocol\'s mandatory ECHO_REQUEST datagram to elicit an ICMP ECHO_RESPONSE from a host or gateway.', ['-c count', 'Stop after sending count ECHO_REQUEST packets.'], ['-i interval', 'Wait interval seconds between sending each packet.']]]] });
@@ -8708,6 +9061,264 @@ window.__vim = {
   },
 };
 
+/* ---- 76-arclib.js ---- */
+'use strict';
+/* =====================================================================
+   Arc — reading and writing archives, entirely in the browser
+     read   ZIP (stored / deflate, ZIP64, ZipCrypto passwords), TAR (ustar, GNU long names, PAX),
+            TAR.GZ / TGZ, GZ
+     write  ZIP, TAR, TAR.GZ, GZ
+   Not supported (and reported as such): 7z, RAR, XZ, BZip2, Zstandard, AES-encrypted ZIPs.
+   Deflate / gzip use the browser's CompressionStream / DecompressionStream.
+   ===================================================================== */
+const Arc = (() => {
+  class ArcError extends Error { constructor(m, code) { super(m); this.name = 'ArcError'; this.code = code || 'bad'; } }
+  const UTF8 = new TextDecoder('utf-8'), UTF8F = new TextDecoder('utf-8', { fatal: true }), ENC = new TextEncoder();
+
+  /* ---------- CRC-32 ---------- */
+  const CT = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CT[n] = c >>> 0; }
+  const crc32 = (u8, c) => { c = ~(c || 0) >>> 0; for (let i = 0; i < u8.length; i++) c = CT[(c ^ u8[i]) & 255] ^ (c >>> 8); return (~c) >>> 0; };
+
+  /* ---------- (de)compression ---------- */
+  const viaStream = async (data, stream) => new Uint8Array(await new Response((data instanceof Blob ? data : new Blob([data])).stream().pipeThrough(stream)).arrayBuffer());
+  const inflateRaw = (d) => viaStream(d, new DecompressionStream('deflate-raw')).catch(() => { throw new ArcError('the compressed data is damaged'); });
+  const gunzip = (d) => viaStream(d, new DecompressionStream('gzip')).catch(() => { throw new ArcError('the compressed data is damaged'); });
+  const deflateRaw = (d) => viaStream(d, new CompressionStream('deflate-raw'));
+  const gzipBlob = async (d) => new Blob([await new Response((d instanceof Blob ? d : new Blob([d])).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()], { type: 'application/gzip' });
+
+  /* ---------- helpers ---------- */
+  const dosToMs = (dd, dt) => { const y = ((dd >> 9) & 127) + 1980, mo = ((dd >> 5) & 15) - 1, d = dd & 31, h = (dt >> 11) & 31, mi = (dt >> 5) & 63, s = (dt & 31) * 2; return new Date(y, Math.max(0, mo), d || 1, h, mi, s).getTime(); };
+  const msToDos = (ms) => { const d = new Date(ms); const y = Math.max(1980, d.getFullYear()); return { date: ((y - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(), time: (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1) }; };
+  const decodeName = (bytes, utf8) => { if (utf8) return UTF8.decode(bytes); try { return UTF8F.decode(bytes); } catch (e) { return new TextDecoder('windows-1252').decode(bytes); } };
+  const cleanPath = (p) => String(p).replace(/\\/g, '/').replace(/^(\.\/)+/, '').replace(/\/+/g, '/').replace(/^\//, '').replace(/\/$/, '');
+  const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml', bmp: 'image/bmp', ico: 'image/x-icon', avif: 'image/avif', pdf: 'application/pdf', mp3: 'audio/mpeg', ogg: 'audio/ogg', oga: 'audio/ogg', opus: 'audio/ogg', wav: 'audio/wav', flac: 'audio/flac', m4a: 'audio/mp4', aac: 'audio/aac', wma: 'audio/x-ms-wma', mp4: 'video/mp4', webm: 'video/webm', mkv: 'video/x-matroska', avi: 'video/x-msvideo', mov: 'video/quicktime', zip: 'application/zip', gz: 'application/gzip', tar: 'application/x-tar', json: 'application/json' };
+  const mimeFor = (name) => MIME[(String(name).split('.').pop() || '').toLowerCase()] || 'application/octet-stream';
+  const STORED_EXT = /\.(jpe?g|png|gif|webp|avif|zip|gz|tgz|bz2|xz|7z|rar|zst|mp3|ogg|oga|opus|m4a|aac|flac|mp4|m4v|mkv|webm|avi|mov|wma|docx|xlsx|pptx|odt|ods|odp|apk|jar|deb|pdf)$/i;
+  const blobToDataURL = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
+
+  /* ---------- ZipCrypto ("traditional" zip passwords) ---------- */
+  function zipDecrypt(data, password, e) {
+    const k = [305419896, 591751049, 878082192], cb = (c, b) => (CT[(c ^ b) & 255] ^ (c >>> 8)) >>> 0;
+    const upd = (b) => { k[0] = cb(k[0], b); k[1] = (Math.imul((k[1] + (k[0] & 255)) >>> 0, 134775813) + 1) >>> 0; k[2] = cb(k[2], k[1] >>> 24); };
+    const nextKey = () => { const t = (k[2] | 2) & 0xFFFF; return ((t * (t ^ 1)) >>> 8) & 255; };
+    ENC.encode(password).forEach(upd);
+    const out = new Uint8Array(data.length); for (let i = 0; i < data.length; i++) { const c = data[i] ^ nextKey(); upd(c); out[i] = c; }
+    if (out.length < 12) throw new ArcError('the entry is too short to be valid');
+    const check = (e.flags & 8) ? (e.dosTime >> 8) & 255 : (e.crc >>> 24) & 255;
+    if (out[11] !== check) throw new ArcError('wrong password', 'password');
+    return out.subarray(12);
+  }
+  function zipEncrypt(data, password, crc) {                  // used by the zip command's -P option
+    const k = [305419896, 591751049, 878082192], cb = (c, b) => (CT[(c ^ b) & 255] ^ (c >>> 8)) >>> 0;
+    const upd = (b) => { k[0] = cb(k[0], b); k[1] = (Math.imul((k[1] + (k[0] & 255)) >>> 0, 134775813) + 1) >>> 0; k[2] = cb(k[2], k[1] >>> 24); };
+    const nextKey = () => { const t = (k[2] | 2) & 0xFFFF; return ((t * (t ^ 1)) >>> 8) & 255; };
+    ENC.encode(password).forEach(upd);
+    const hdr = new Uint8Array(12); crypto.getRandomValues(hdr); hdr[11] = (crc >>> 24) & 255;
+    const out = new Uint8Array(12 + data.length), src = new Uint8Array(12 + data.length); src.set(hdr, 0); src.set(data, 12);
+    for (let i = 0; i < src.length; i++) { const p = src[i]; out[i] = p ^ nextKey(); upd(p); }
+    return out;
+  }
+
+  /* ---------- ZIP: read ---------- */
+  async function openZip(blob, name) {
+    const size = blob.size, tl = Math.min(size, 65557); const tail = new DataView(await blob.slice(size - tl).arrayBuffer());
+    let eo = -1; for (let i = tl - 22; i >= 0; i--) if (tail.getUint32(i, true) === 0x06054b50) { eo = i; break; }
+    if (eo < 0) throw new ArcError('this does not look like a complete ZIP file');
+    let count = tail.getUint16(eo + 10, true), cdSize = tail.getUint32(eo + 12, true), cdOff = tail.getUint32(eo + 16, true); const absEo = size - tl + eo;
+    if (count === 0xFFFF || cdOff === 0xFFFFFFFF || cdSize === 0xFFFFFFFF) {
+      if (absEo >= 20) { const loc = new DataView(await blob.slice(absEo - 20, absEo).arrayBuffer()); if (loc.getUint32(0, true) === 0x07064b50) { const o64 = Number(loc.getBigUint64(8, true)), e64 = new DataView(await blob.slice(o64, o64 + 56).arrayBuffer()); if (e64.getUint32(0, true) === 0x06064b50) { count = Number(e64.getBigUint64(32, true)); cdSize = Number(e64.getBigUint64(40, true)); cdOff = Number(e64.getBigUint64(48, true)); } } }
+    }
+    if (cdOff + cdSize > size) throw new ArcError('the ZIP directory is damaged');
+    const cd = new DataView(await blob.slice(cdOff, cdOff + cdSize).arrayBuffer()), u8 = new Uint8Array(cd.buffer), entries = []; let p = 0, enc = false;
+    for (let i = 0; i < count && p + 46 <= cd.byteLength; i++) {
+      if (cd.getUint32(p, true) !== 0x02014b50) break;
+      const madeBy = cd.getUint16(p + 4, true), flags = cd.getUint16(p + 8, true), method = cd.getUint16(p + 10, true), dt = cd.getUint16(p + 12, true), dd = cd.getUint16(p + 14, true), crc = cd.getUint32(p + 16, true);
+      let csize = cd.getUint32(p + 20, true), usize = cd.getUint32(p + 24, true), off = cd.getUint32(p + 42, true); const nl = cd.getUint16(p + 28, true), el = cd.getUint16(p + 30, true), cl = cd.getUint16(p + 32, true), ext = cd.getUint32(p + 38, true);
+      const raw = decodeName(u8.subarray(p + 46, p + 46 + nl), flags & 0x800); let mtime = dosToMs(dd, dt), q = p + 46 + nl; const end = q + el;
+      while (q + 4 <= end) { const id = cd.getUint16(q, true), sz = cd.getUint16(q + 2, true); if (id === 1) { let r = q + 4; if (usize === 0xFFFFFFFF) { usize = Number(cd.getBigUint64(r, true)); r += 8; } if (csize === 0xFFFFFFFF) { csize = Number(cd.getBigUint64(r, true)); r += 8; } if (off === 0xFFFFFFFF) { off = Number(cd.getBigUint64(r, true)); } } else if (id === 0x5455 && sz >= 5 && (cd.getUint8(q + 4) & 1)) mtime = cd.getUint32(q + 5, true) * 1000; q += 4 + sz; }
+      p += 46 + nl + el + cl;
+      const unix = (madeBy >> 8) === 3, fmode = unix ? (ext >>> 16) : 0, isDir = raw.endsWith('/') || (unix && (fmode & 0xF000) === 0x4000), isLink = unix && (fmode & 0xF000) === 0xA000, path = cleanPath(raw);
+      if (!path) continue; if (flags & 1) enc = true;
+      entries.push({ path, dir: isDir, link: isLink, size: isDir ? 0 : usize, csize, mtime, mode: fmode & 0xFFF, method, flags, crc, off, enc: !!(flags & 1), dosTime: dt });
+    }
+    return {
+      kind: 'zip', label: 'ZIP archive', name, size, entries, encrypted: enc, writable: true,
+      async read(e, password) {
+        const lh = new DataView(await blob.slice(e.off, e.off + 30).arrayBuffer());
+        if (lh.getUint32(0, true) !== 0x04034b50) throw new ArcError('“' + e.path + '” is damaged (bad entry header)');
+        const start = e.off + 30 + lh.getUint16(26, true) + lh.getUint16(28, true); let data = new Uint8Array(await blob.slice(start, start + e.csize).arrayBuffer());
+        if (e.enc) { if (e.method === 99) throw new ArcError('“' + e.path + '” uses AES encryption, which is not supported here'); if (password == null) throw new ArcError('a password is required', 'password'); data = zipDecrypt(data, password, e); }
+        let out; if (e.method === 0) out = data; else if (e.method === 8) out = await inflateRaw(data); else throw new ArcError('“' + e.path + '” uses compression method ' + e.method + ', which is not supported');
+        if (crc32(out) !== e.crc) throw new ArcError(e.enc ? 'wrong password' : '“' + e.path + '” is damaged (checksum mismatch)', e.enc ? 'password' : 'bad');
+        return out;
+      },
+    };
+  }
+
+  /* ---------- TAR: read ---------- */
+  function openTar(u8, name, kind, label, csize) {
+    const entries = []; let p = 0, longName = null, pax = {}, gpax = {};
+    const str = (a, b) => { let e = a; while (e < b && u8[e] !== 0) e++; return UTF8.decode(u8.subarray(a, e)); };
+    const oct = (a, n) => { if (u8[a] & 0x80) { let v = u8[a] & 0x7f; for (let i = 1; i < n; i++) v = v * 256 + u8[a + i]; return v; } const s = str(a, a + n).trim(); return s ? parseInt(s, 8) || 0 : 0; };
+    const parsePax = (s) => { const o = {}; let i = 0; while (i < s.length) { const sp = s.indexOf(' ', i); if (sp < 0) break; const len = parseInt(s.slice(i, sp), 10); if (!len) break; const rec = s.slice(sp + 1, i + len - 1), eq = rec.indexOf('='); if (eq > 0) o[rec.slice(0, eq)] = rec.slice(eq + 1); i += len; } return o; };
+    while (p + 512 <= u8.length) {
+      let zero = true; for (let i = 0; i < 512; i++) if (u8[p + i] !== 0) { zero = false; break; } if (zero) break;
+      let sum = 0; for (let i = 0; i < 512; i++) sum += (i >= 148 && i < 156) ? 32 : u8[p + i];
+      if (sum !== oct(p + 148, 8)) { if (!entries.length) throw new ArcError('this does not look like a valid TAR archive'); break; }
+      const type = String.fromCharCode(u8[p + 156] || 48), size = oct(p + 124, 12), dataOff = p + 512; let nm = str(p, p + 100);
+      if (str(p + 257, p + 263).startsWith('ustar')) { const pre = str(p + 345, p + 500); if (pre) nm = pre + '/' + nm; }
+      let adv = size;
+      if (type === 'L') longName = str(dataOff, dataOff + size);
+      else if (type === 'x') pax = Object.assign({}, gpax, parsePax(UTF8.decode(u8.subarray(dataOff, dataOff + size))));
+      else if (type === 'g') gpax = parsePax(UTF8.decode(u8.subarray(dataOff, dataOff + size)));
+      else {
+        const full = pax.path || longName || nm, sz = pax.size != null ? +pax.size : size, mt = pax.mtime != null ? Math.floor(parseFloat(pax.mtime) * 1000) : oct(p + 136, 12) * 1000; adv = sz;
+        const isDir = type === '5' || full.endsWith('/'), path = cleanPath(full);
+        if (path && path !== '.') entries.push({ path, dir: isDir, link: type === '2' || type === '1', other: !'0\0 75'.includes(type) && type !== '1' && type !== '2', size: isDir ? 0 : sz, csize: sz, mtime: mt, mode: oct(p + 100, 8) & 0xFFF, off: dataOff, linkname: pax.linkpath || str(p + 157, p + 257) });
+        pax = {}; longName = null;
+      }
+      p = dataOff + Math.ceil(adv / 512) * 512;
+    }
+    return { kind, label, name, size: csize, entries, encrypted: false, writable: true, async read(e) { return u8.subarray(e.off, e.off + e.size); } };
+  }
+
+  /* ---------- opening anything ---------- */
+  const looksTar = (u8) => { if (u8.length < 512) return false; if (String.fromCharCode(...u8.subarray(257, 262)) === 'ustar') return true; let sum = 0; for (let i = 0; i < 512; i++) sum += (i >= 148 && i < 156) ? 32 : u8[i]; const f = String.fromCharCode(...u8.subarray(148, 154)).replace(/\0/g, '').trim(); return f !== '' && parseInt(f, 8) === sum && u8[0] !== 0; };
+  async function open(blob, name) {
+    name = name || (blob.name || 'archive'); const lower = name.toLowerCase();
+    if (!blob.size) throw new ArcError('the file is empty', 'empty');
+    const head = new Uint8Array(await blob.slice(0, 8).arrayBuffer()), is = (...b) => b.every((x, i) => head[i] === x);
+    if (is(0x50, 0x4b) && (head[2] === 3 || head[2] === 5 || head[2] === 7)) return openZip(blob, name);
+    if (is(0x1f, 0x8b)) {
+      const raw = await gunzip(blob);
+      if (looksTar(raw) || /\.(tar\.gz|tgz|taz)$/.test(lower)) return openTar(raw, name, 'tgz', 'Compressed TAR archive (gzip)', blob.size);
+      const inner = name.replace(/\.(gz|z)$/i, '') || 'file', a = { kind: 'gz', label: 'gzip file', name, size: blob.size, entries: [{ path: inner, dir: false, size: raw.length, csize: blob.size, mtime: blob.lastModified || Date.now(), mode: 0o644 }], encrypted: false, writable: false, async read() { return raw; } }; return a;
+    }
+    const unsupported = (what) => { throw new ArcError(what + ' archives are not supported yet. ZIP, TAR, TAR.GZ and GZ files can be opened here.', 'unsupported'); };
+    if (is(0x42, 0x5a, 0x68)) unsupported('BZip2'); if (is(0xfd, 0x37, 0x7a, 0x58, 0x5a)) unsupported('XZ'); if (is(0x37, 0x7a, 0xbc, 0xaf)) unsupported('7-Zip'); if (is(0x52, 0x61, 0x72, 0x21)) unsupported('RAR'); if (is(0x28, 0xb5, 0x2f, 0xfd)) unsupported('Zstandard'); if (is(0x21, 0x3c, 0x61, 0x72, 0x63)) unsupported('Debian package (.deb)');
+    const u8 = new Uint8Array(await blob.arrayBuffer());
+    if (looksTar(u8) || lower.endsWith('.tar')) return openTar(u8, name, 'tar', 'TAR archive', blob.size);
+    throw new ArcError('this file is not a supported archive', 'unsupported');
+  }
+
+  /* ---------- the folder structure inside an archive ---------- */
+  function listDir(arc, dir) {                                // -> [{ name, path, dir, size, mtime, entry, count }] directly inside `dir`
+    const pre = dir ? dir + '/' : '', out = new Map();
+    for (const e of arc.entries) {
+      if (pre && !e.path.startsWith(pre)) continue; const rest = e.path.slice(pre.length); if (!rest) continue; const i = rest.indexOf('/'), nm = i < 0 ? rest : rest.slice(0, i);
+      let it = out.get(nm); if (!it) { it = { name: nm, path: pre + nm, dir: i >= 0 || e.dir, size: 0, mtime: 0, entry: null, count: 0 }; out.set(nm, it); }
+      if (i < 0) { it.entry = e; it.dir = e.dir; it.mtime = e.mtime; if (!e.dir) it.size = e.size; } else { it.dir = true; it.size += e.dir ? 0 : e.size; it.count += e.dir ? 0 : 1; if (!it.mtime || e.mtime > it.mtime) it.mtime = e.mtime; }
+    }
+    return [...out.values()];
+  }
+  const under = (arc, path) => arc.entries.filter(e => e.path === path || e.path.startsWith(path + '/'));
+
+  /* ---------- writing ---------- */
+  async function dataOf(it) { const d = typeof it.data === 'function' ? await it.data() : it.data; if (d == null) return new Uint8Array(0); if (ArrayBuffer.isView(d)) return new Uint8Array(d.buffer, d.byteOffset, d.byteLength); if (typeof d === 'string') return ENC.encode(d); return new Uint8Array(await d.arrayBuffer()); }
+  async function writeZip(items, o) {
+    o = o || {}; const parts = [], central = []; let off = 0;
+    const u32 = (v) => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255], u16 = (v) => [v & 255, (v >> 8) & 255];
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i], name = cleanPath(it.path) + (it.dir ? '/' : ''), nb = ENC.encode(name), mt = it.mtime || Date.now(), dos = msToDos(mt), ts = Math.floor(mt / 1000);
+      let data = it.dir ? new Uint8Array(0) : await dataOf(it), crc = crc32(data), method = 0, body = data; const usize = data.length;
+      if (!it.dir && data.length > 48 && !STORED_EXT.test(name) && o.level !== 0) { const d = await deflateRaw(data); if (d.length < data.length * 0.96) { method = 8; body = d; } }
+      let flags = 0x0800; if (o.password && !it.dir && usize) { body = zipEncrypt(body, o.password, crc); flags |= 1; }
+      if (usize >= 0xFFFFFFFF || body.length >= 0xFFFFFFFF || off >= 0xFFFFFFFF) throw new ArcError('ZIP files larger than 4 GB are not supported here');
+      const ex = [0x55, 0x54, 5, 0, 1, ...u32(ts)], mode = it.mode || (it.dir ? 0o755 : 0o644);
+      const local = new Uint8Array([0x50, 0x4b, 3, 4, ...u16(20), ...u16(flags), ...u16(method), ...u16(dos.time), ...u16(dos.date), ...u32(crc), ...u32(body.length), ...u32(usize), ...u16(nb.length), ...u16(ex.length), ...nb, ...ex]);
+      const cen = new Uint8Array([0x50, 0x4b, 1, 2, ...u16((3 << 8) | 30), ...u16(20), ...u16(flags), ...u16(method), ...u16(dos.time), ...u16(dos.date), ...u32(crc), ...u32(body.length), ...u32(usize), ...u16(nb.length), ...u16(ex.length), ...u16(0), ...u16(0), ...u16(0), ...u32((((it.dir ? 0o040000 : 0o100000) | mode) << 16 >>> 0) | (it.dir ? 0x10 : 0)), ...u32(off), ...nb, ...ex]);
+      parts.push(local, body); central.push(cen); off += local.length + body.length;
+      if (o.onProgress) o.onProgress(i + 1, items.length, name);
+    }
+    if (items.length > 0xFFFE) throw new ArcError('too many entries for a ZIP file');
+    const cdSize = central.reduce((a, c) => a + c.length, 0);
+    const eocd = new Uint8Array([0x50, 0x4b, 5, 6, 0, 0, 0, 0, ...u16(items.length), ...u16(items.length), ...u32(cdSize), ...u32(off), 0, 0]);
+    return new Blob([...parts, ...central, eocd], { type: 'application/zip' });
+  }
+  function tarHeader(name, size, mtime, mode, type, linkname) {
+    const h = new Uint8Array(512), put = (s, at, max) => { const b = ENC.encode(s); h.set(b.subarray(0, max), at); }, num = (v, at, n) => put(Math.floor(v).toString(8).padStart(n - 1, '0') + '\0', at, n);
+    put(name, 0, 100); num(mode, 100, 8); num(0, 108, 8); num(0, 116, 8); num(size, 124, 12); num(Math.floor(mtime / 1000), 136, 12); h.fill(32, 148, 156); h[156] = (type || '0').charCodeAt(0); put(linkname || '', 157, 100); put('ustar\0', 257, 6); put('00', 263, 2);
+    let sum = 0; for (let i = 0; i < 512; i++) sum += h[i]; put(sum.toString(8).padStart(6, '0') + '\0 ', 148, 8); return h;
+  }
+  async function writeTar(items, o) {
+    o = o || {}; const parts = [];
+    const paxRec = (k, v) => { const body = ' ' + k + '=' + v + '\n', n = ENC.encode(body).length; let len = n + String(n).length; if (String(len).length !== String(n).length) len = n + String(len).length; return ENC.encode(len + body); };
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i], full = cleanPath(it.path) + (it.dir ? '/' : ''), mt = it.mtime || Date.now(), mode = it.mode || (it.dir ? 0o755 : 0o644), data = it.dir ? new Uint8Array(0) : await dataOf(it);
+      let name = full, prefix = '';
+      if (ENC.encode(full).length > 100) { const cut = full.lastIndexOf('/', 155 + 1 + 99); const pre = full.slice(0, cut), rest = full.slice(cut + 1); if (cut > 0 && ENC.encode(pre).length <= 155 && ENC.encode(rest).length <= 100) { name = rest; prefix = pre; } else { const px = paxRec('path', full); parts.push(tarHeader('PaxHeader/' + full.slice(-60).replace(/[^\x20-\x7e]/g, '_'), px.length, mt, 0o644, 'x'), px, new Uint8Array((512 - (px.length % 512)) % 512)); name = full.slice(-99).replace(/[^\x20-\x7e]/g, '_'); } }
+      const hdr = tarHeader(name, data.length, mt, mode, it.dir ? '5' : '0');
+      if (prefix) { hdr.set(ENC.encode(prefix).subarray(0, 155), 345); hdr.fill(32, 148, 156); let sum = 0; for (let k = 0; k < 512; k++) sum += hdr[k]; hdr.set(ENC.encode(sum.toString(8).padStart(6, '0') + '\0 '), 148); }
+      parts.push(hdr, data, new Uint8Array((512 - (data.length % 512)) % 512));
+      if (o.onProgress) o.onProgress(i + 1, items.length, full);
+    }
+    parts.push(new Uint8Array(1024)); return new Blob(parts, { type: 'application/x-tar' });
+  }
+  async function create(kind, items, o) {                     // kind: zip | tar | tgz | gz
+    if (kind === 'zip') return writeZip(items, o);
+    if (kind === 'tar') return writeTar(items, o);
+    if (kind === 'tgz') return gzipBlob(await writeTar(items, o));
+    if (kind === 'gz') { const f = items.filter(x => !x.dir); if (f.length !== 1) throw new ArcError('gzip can only compress a single file'); return gzipBlob(await dataOf(f[0])); }
+    throw new ArcError('unknown archive type ' + kind);
+  }
+
+  /* ---------- the desktop's file system <-> archives ---------- */
+  async function fsBlob(path) {
+    const c = FS.read(path); if (c == null) throw new ArcError('cannot read ' + path);
+    if (typeof c === 'string' && /^(data:|blob:)/.test(c)) return await (await fetch(c)).blob();
+    return new Blob([c], { type: 'text/plain' });
+  }
+  function gather(paths) {                                    // selected files / folders -> items for create()
+    const items = [];
+    const add = (p, base) => {
+      const n = FS.node(p); if (!n) return; const rel = base ? base + '/' + p.split('/').pop() : p.split('/').pop();
+      if (n.t === 'd') { items.push({ path: rel, dir: true, mtime: n.m }); (FS.list(p) || []).forEach(e => add(e.path || (p + '/' + e.name), rel)); }
+      else items.push({ path: rel, dir: false, mtime: n.m, data: () => fsBlob(p) });
+    };
+    paths.forEach(p => add(FS.norm(p), ''));
+    return items;
+  }
+  const BIN_EXT = /\.(png|jpe?g|gif|webp|avif|bmp|ico|pdf|mp3|ogg|oga|opus|wav|flac|m4a|aac|wma|mp4|m4v|mkv|webm|avi|mov|zip|tar|gz|tgz|xz|bz2|7z|rar|zst|deb|iso|odt|ods|odp|docx|xlsx|pptx|woff2?|ttf|otf|so|bin|exe|class|jar)$/i;
+  async function storeBytes(path, u8, mtime) {                // write extracted bytes into the file system (text stays text, the rest becomes a data / blob URL)
+    const name = path.split('/').pop(), extra = { m: mtime || Date.now() };
+    if (!BIN_EXT.test(name)) { let text = null; try { if (!u8.subarray(0, 8192).includes(0)) text = UTF8F.decode(u8); } catch (e) { } if (text !== null) { extra.volatile = u8.length > 250000 ? true : undefined; if (!extra.volatile) delete extra.volatile; return FS.write(path, text, false, extra); } }
+    const mime = mimeFor(name), big = u8.length > 4000000, content = big ? URL.createObjectURL(new Blob([u8], { type: mime })) : await blobToDataURL(new Blob([u8], { type: mime }));
+    return FS.write(path, content, false, Object.assign(extra, { mime, size: u8.length, volatile: u8.length > 250000 }));
+  }
+  /* extractTo(arc, entries, dest, { password, onProgress, conflict: 'rename'|'replace'|'skip', strip }) */
+  async function extractTo(arc, entries, dest, o) {
+    o = o || {}; const res = { files: 0, dirs: 0, bytes: 0, skipped: 0, errors: [], first: null }; const strip = o.strip ? o.strip + '/' : '';
+    const todo = entries.filter(e => !e.other); let done = 0;
+    FS.mkdir(dest, true);
+    for (const e of todo) {
+      if (o.cancel && o.cancel()) { res.cancelled = true; break; }
+      let rel = strip && e.path.startsWith(strip) ? e.path.slice(strip.length) : e.path; rel = rel.split('/').filter(s => s && s !== '.' && s !== '..').join('/');
+      if (!rel) { done++; continue; }
+      let target = dest.replace(/\/$/, '') + '/' + rel, st = 'file', msg = '';
+      try {
+        if (e.dir) { FS.mkdir(target, true); res.dirs++; st = 'dir'; if (!res.first) res.first = target; }
+        else if (e.link) { res.skipped++; st = 'skip'; }
+        else {
+          const parent = target.slice(0, target.lastIndexOf('/')); FS.mkdir(parent, true);
+          const ex = FS.node(target);
+          if (ex && ex.t === 'd') { res.skipped++; st = 'error'; msg = '“' + rel + '” is a folder'; res.errors.push(msg); }
+          else {
+            if (ex) { if (o.conflict === 'skip') { res.skipped++; done++; if (o.onEntry) o.onEntry(e, rel, 'exists'); if (o.onProgress) o.onProgress(done, todo.length, rel); continue; } if (o.conflict !== 'replace') { target = parent + '/' + FS.uniqueName(parent, target.split('/').pop()); } }
+            const data = await arc.read(e, o.password); const r = await storeBytes(target, data, e.mtime);
+            if (r !== true) throw new ArcError('could not write “' + rel + '”'); res.files++; res.bytes += data.length; if (!res.first) res.first = target; if (e.mode & 0o111) { const nd = FS.node(target); if (nd) nd.x = true; }
+          }
+        }
+      } catch (err) { if (err && err.code === 'password') throw err; st = 'error'; msg = (err && err.message) || String(err); res.errors.push(msg); }
+      if (o.onEntry) o.onEntry(e, rel, st, msg);
+      done++; if (o.onProgress) { o.onProgress(done, todo.length, rel); if (done % 6 === 0) await new Promise(r => setTimeout(r, 0)); }
+    }
+    return res;
+  }
+  const humanType = (e) => e.dir ? 'Folder' : (e.link ? 'Link' : (() => { const k = fileKind(e.path.split('/').pop()); return ({ image: 'Image', audio: 'Audio', video: 'Video', text: 'Text', code: 'Source code', script: 'Script', pdf: 'PDF document', archive: 'Archive', html: 'HTML document', sheet: 'Spreadsheet' })[k] || 'File'; })());
+
+  return { ArcError, crc32, open, create, gather, extractTo, listDir, under, storeBytes, fsBlob, mimeFor, humanType, zipEncrypt, cleanPath, writeZip, writeTar, gzipBlob, gunzip };
+})();
+
 /* ---- 76-settings.js ---- */
 'use strict';
 /* =====================================================================
@@ -9255,6 +9866,666 @@ stubApp('fonts', 'Fonts', 'gnome-font-viewer', 'hash', 'Fonts', '', {
 });
 [['writer', 'LibreOffice Writer', 'localc'], ['calc', 'LibreOffice Calc', 'localc'], ['impress', 'LibreOffice Impress', 'loimpress'], ['draw', 'LibreOffice Draw', 'lodraw'], ['math', 'LibreOffice Math', 'lomath']].forEach(([id, n, ex]) => stubApp(id, n, ex.replace('lo', 'lo') , 'doc', n, 'The LibreOffice suite is not bundled with this replica. Use the Text Editor for notes.', { kw: ['libreoffice', 'office', 'document', 'spreadsheet', 'presentation'], folder: 'libreoffice', hidden: true }));
 
+/* ---- 77-archcmd.js ---- */
+'use strict';
+/* =====================================================================
+   Terminal: zip, unzip, tar, gzip, gunzip, zcat, file-roller
+   ===================================================================== */
+const acBase = (p) => p.split('/').pop();
+const acTime = (ms) => { const d = new Date(ms || Date.now()); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const acGlob = (pat) => new RegExp('^' + pat.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$');
+const acModeStr = (e) => (e.dir ? 'd' : e.link ? 'l' : '-') + [6, 3, 0].map(s => { const m = ((e.mode || (e.dir ? 0o755 : 0o644)) >> s) & 7; return (m & 4 ? 'r' : '-') + (m & 2 ? 'w' : '-') + (m & 1 ? 'x' : '-'); }).join('');
+async function acBytes(blob) { return new Uint8Array(await blob.arrayBuffer()); }
+const acRel = (arg) => arg.replace(/^(\.\/)+/, '').replace(/^\/+/, '').replace(/\/+$/, '');
+/* files and folders on the (virtual) disk -> archive items, keeping the paths as typed */
+function acItems(c, args, o) {
+  const items = [], missing = [], seen = new Set();
+  const add = (abs, rel, recurse) => {
+    const n = FS.node(abs); if (!n) return false; if (o.skip && abs === o.skip) { c.err(`${o.who}: ${acBase(abs)}: file is the archive; not dumped\n`); return true; }
+    if (n.t === 'd') { if (!o.junk && rel) { items.push({ path: rel, dir: true, mtime: n.m, mode: 0o755 }); } if (recurse) (FS.list(abs) || []).forEach(e => add(e.path, (rel ? rel + '/' : '') + e.name, true)); }
+    else { const p = o.junk ? acBase(abs) : rel; if (seen.has(p)) return true; seen.add(p); items.push({ path: p, dir: false, mtime: n.m, mode: n.x ? 0o755 : 0o644, data: () => Arc.fsBlob(abs), abs }); }
+    return true;
+  };
+  for (const a of args) { const abs = o.base ? FS.norm(o.base + '/' + a) : c.abs(a); if (!add(abs, a === '.' || a === './' ? '' : acRel(a), o.recurse)) missing.push(a); }
+  return { items, missing };
+}
+const acPlural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+/* ---------- unzip ---------- */
+def('unzip', async (c) => {
+  const a = c.args; let list = false, test = false, pipe = false, quiet = false, never = false, dir = null, pw = null, file = null, xmode = false, verbose = false; const members = [], excl = [];
+  if (!a.length || a.includes('-h') || a.includes('--help')) { c.out('UnZip 6.00 of 20 April 2009, by Debian. Original by Info-ZIP.\n\nUsage: unzip [-Z] [-opts[modifiers]] file[.zip] [list] [-x xlist] [-d exdir]\n  Default action is to extract files in list, except those in xlist, to exdir;\n  file[.zip] may be a wildcard.  -Z => ZipInfo mode ("unzip -Z" for usage).\n\n  -p  extract files to pipe, no messages     -l  list files (short format)\n  -f  freshen existing files, create none    -t  test compressed archive data\n  -u  update files, create if necessary      -z  display archive comment only\n  -v  list verbosely/show version info       -T  timestamp archive to latest\n  -x  exclude files that follow (in xlist)   -d  extract files into exdir\nmodifiers:\n  -n  never overwrite existing files         -q  quiet mode (-qq => quieter)\n  -o  overwrite files WITHOUT prompting      -P  password (insecure on the command line)\n  -j  junk paths (do not make directories)   -C  match filenames case-insensitively\n'); return 0; }
+  for (let i = 0; i < a.length; i++) {
+    const x = a[i];
+    if (x === '-d') dir = a[++i]; else if (x.startsWith('-d') && x.length > 2) dir = x.slice(2); else if (x === '-P') pw = a[++i]; else if (x === '-x') xmode = true;
+    else if (x.startsWith('-') && x.length > 1) { for (const ch of x.slice(1)) { if (ch === 'l') list = true; else if (ch === 'v') verbose = true; else if (ch === 't') test = true; else if (ch === 'p') pipe = true; else if (ch === 'q') quiet = true; else if (ch === 'n') never = true; } }
+    else if (file == null) file = x; else (xmode ? excl : members).push(x);
+  }
+  if (file == null) { c.err('unzip:  missing archive name\n'); return 10; }
+  const cands = [file, file + '.zip', file + '.ZIP'], found = cands.find(f => { const n = FS.node(c.abs(f)); return n && n.t === 'f'; });
+  if (!found) { c.err(`unzip:  cannot find or open ${file}, ${file}.zip or ${file}.ZIP.\n`); return 9; }
+  let arc; try { arc = await Arc.open(await Arc.fsBlob(c.abs(found)), acBase(found)); } catch (e) { arc = null; }
+  if (!arc || arc.kind !== 'zip') { c.err(`Archive:  ${found}\n  End-of-central-directory signature not found.  Either this file is not\n  a zipfile, or it constitutes one disk of a multi-part archive.  In the\n  latter case the central directory and zipfile comment will be found on\n  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of ${found} or\n        ${found}.zip, and cannot find ${found}.ZIP, period.\n`); return 9; }
+  const mrx = members.map(acGlob), xrx = excl.map(acGlob);
+  const sel = arc.entries.filter(e => (!mrx.length || mrx.some(r => r.test(e.path) || r.test(acBase(e.path)) && !e.path.includes('/'))) && !xrx.some(r => r.test(e.path)));
+  if (members.length && !sel.length) { c.err(members.map(m => `caution: filename not matched:  ${m}\n`).join('')); return 11; }
+  if (!quiet && !pipe) c.out(`Archive:  ${found}\n`);
+  if (list || verbose) {
+    c.out('  Length      Date    Time    Name\n---------  ---------- -----   ----\n'); let tot = 0;
+    sel.forEach(e => { tot += e.size; c.out(String(e.size).padStart(9) + '  ' + acTime(e.mtime) + '   ' + e.path + (e.dir ? '/' : '') + '\n'); });
+    c.out('---------                     -------\n' + String(tot).padStart(9) + '                     ' + acPlural(sel.length, 'file') + '\n'); return 0;
+  }
+  const encSel = sel.find(e => e.enc && !e.dir);
+  if (test) {
+    let bad = 0;
+    for (const e of sel) { if (e.dir) continue; try { await arc.read(e, pw); if (!quiet) c.out(`    testing: ${e.path.padEnd(24)} OK\n`); } catch (err) { bad++; if (err.code === 'password') { c.err(`skipping: ${e.path}  ${pw == null ? 'unable to get password' : 'incorrect password'}\n`); return 82; } c.out(`    testing: ${e.path.padEnd(24)} bad CRC\n`); } }
+    if (bad) { c.out(`At least one error was detected in ${found}.\n`); return 2; } c.out(`No errors detected in compressed data of ${found}.\n`); return 0;
+  }
+  if (pipe) { for (const e of sel) { if (e.dir) continue; try { c.out(new TextDecoder().decode(await arc.read(e, pw))); } catch (err) { c.err(`skipping: ${e.path}  ${err.code === 'password' ? (pw == null ? 'unable to get password' : 'incorrect password') : err.message}\n`); return err.code === 'password' ? 82 : 1; } } return 0; }
+  const dest = dir ? c.abs(dir) : c.sh.cwd; let failed = 0;
+  try {
+    await Arc.extractTo(arc, sel, dest, { password: pw, conflict: never ? 'skip' : 'replace', onEntry: (e, rel, st, msg) => {
+      if (st === 'dir') { if (!quiet) c.out(`   creating: ${e.path}/\n`); } else if (st === 'file') { if (!quiet) c.out(`${e.method === 0 ? ' extracting' : '  inflating'}: ${e.path}\n`); } else if (st === 'error') { failed++; c.err(`error: ${msg}\n`); }
+    } });
+  } catch (err) { if (err.code === 'password') { c.err(`skipping: ${encSel ? encSel.path : file}  ${pw == null ? 'unable to get password' : 'incorrect password'}\n`); return 82; } c.err(`unzip: ${err.message}\n`); return 1; }
+  return failed ? 1 : 0;
+});
+
+/* ---------- zip ---------- */
+def('zip', async (c) => {
+  const a = c.args; let rec = false, quiet = false, junk = false, pw = null, level = 6, out = null, del = false; const files = [];
+  if (!a.length || a.includes('-h') || a.includes('--help')) { c.out('Copyright (c) 1990-2008 Info-ZIP - Type \'zip "-L"\' for software license.\nZip 3.0 (July 5th 2008). Usage:\nzip [-options] [-b path] [-t mmddyyyy] [-n suffixes] [zipfile list] [-xi list]\n  The default action is to add or replace zipfile entries from list, which\n  can include the special name - to compress standard input.\n  If zipfile and list are omitted, zip compresses stdin to stdout.\n  -f   freshen: only changed files  -u   update: only changed or new files\n  -d   delete entries in zipfile    -m   move into zipfile (delete OS files)\n  -r   recurse into directories     -j   junk (don\'t record) directory names\n  -0   store only                   -l   convert LF to CR LF (-ll CR LF to LF)\n  -1   compress faster              -9   compress better\n  -q   quiet operation              -v   verbose operation/print version info\n  -P p use standard encryption, password is p\n  -x   exclude the following names  -i   include only the following names\n'); return 0; }
+  for (let i = 0; i < a.length; i++) {
+    const x = a[i];
+    if (x === '-P') pw = a[++i]; else if (x === '-x' || x === '-i') { i = a.length; }
+    else if (x === '--recurse-paths') rec = true; else if (x === '--quiet') quiet = true; else if (x === '--junk-paths') junk = true;
+    else if (x.startsWith('-') && x.length > 1) { for (const ch of x.slice(1)) { if (ch === 'r') rec = true; else if (ch === 'q') quiet = true; else if (ch === 'j') junk = true; else if (ch === 'd') del = true; else if (/\d/.test(ch)) level = +ch; else if (ch === 'e') { c.err('zip error: interactive password prompts are not available here; use -P password\n'); return 16; } } }
+    else if (out == null) out = x; else files.push(x);
+  }
+  if (out == null) { c.err('zip error: Invalid command arguments (nothing to do)\n'); return 16; }
+  if (!/\.[^./]+$/.test(acBase(out))) out += '.zip';
+  const target = c.abs(out), exists = FS.node(target); let existing = [], old = null;
+  if (exists) {
+    if (exists.t !== 'f') { c.err(`\nzip error: Could not create output file (${out})\n`); return 15; }
+    try { old = await Arc.open(await Arc.fsBlob(target), acBase(out)); } catch (e) { old = null; }
+    if (!old || old.kind !== 'zip') { c.err(`\nzip error: Zip file structure invalid (${out})\n`); return 3; }
+    if (old.encrypted) { c.err('\nzip error: updating archives with passwords is not supported here\n'); return 16; }
+    existing = old.entries.filter(e => !e.other && !e.link).map(e => ({ path: e.path, dir: e.dir, mtime: e.mtime, mode: e.mode, data: () => old.read(e) }));
+  }
+  if (del) {
+    if (!old) { c.err(`\nzip error: Zip file not found (${out})\n`); return 15; }
+    const rx = files.map(acGlob); const keep = existing.filter(e => !rx.some(r => r.test(e.path) || r.test(e.path + '/'))), gone = existing.length - keep.length;
+    if (!gone) { c.err('\nzip error: Nothing to do! (' + out + ')\n'); return 12; }
+    existing.filter(e => !keep.includes(e)).forEach(e => { if (!quiet) c.out(`deleting: ${e.path}${e.dir ? '/' : ''}\n`); });
+    const blob = await Arc.create('zip', keep, {}); const r = await ArcOps.storeBlob(target, blob); if (r !== true) { c.err(`\nzip error: Could not create output file (${out})\n`); return 15; } return 0;
+  }
+  if (!files.length && !old) { c.err('zip error: Nothing to do! (' + out + ')\n'); return 12; }
+  const { items, missing } = acItems(c, files, { who: 'zip', recurse: rec, junk, skip: target });
+  missing.forEach(m => c.err(`\tzip warning: name not matched: ${m}\n`));
+  if (!items.length) { c.err(`\nzip error: Nothing to do! (${out})\n`); return 12; }
+  const map = new Map(existing.map(e => [e.path, e])), upd = new Set(items.filter(i => map.has(i.path)).map(i => i.path)); items.forEach(i => map.set(i.path, i));
+  let blob; try { blob = await Arc.create('zip', [...map.values()], { password: pw, level: level === 0 ? 0 : undefined }); } catch (e) { c.err(`\nzip error: ${e.message}\n`); return 1; }
+  const r = await ArcOps.storeBlob(target, blob); if (r !== true) { c.err(`\nzip error: Could not create output file (${out})\n`); return 15; }
+  if (!quiet) {
+    const made = await Arc.open(blob, 'x'), by = new Map(made.entries.map(e => [e.path, e]));
+    items.forEach(i => { const e = by.get(i.path); const cs = e ? e.csize - (e.enc ? 12 : 0) : 0; const pct = e && e.size ? Math.max(0, Math.round(100 - cs * 100 / e.size)) : 0; c.out(`  ${upd.has(i.path) ? 'updating' : 'adding'}: ${i.path}${i.dir ? '/' : ''} (${e && e.method === 8 ? 'deflated' : 'stored'} ${pct}%)\n`); });
+  }
+  return 0;
+});
+
+/* ---------- tar ---------- */
+def('tar', async (c) => {
+  const a = c.args; let mode = null, gz = false, auto = false, v = false, f = null, C = null, strip = 0, hasF = false; const files = [];
+  const long = { create: 'c', extract: 'x', get: 'x', list: 't', gzip: 'z', gunzip: 'z', ungzip: 'z', verbose: 'v', 'auto-compress': 'a' };
+  const need = (ch, val) => { if (ch === 'f') { f = val; hasF = true; } else if (ch === 'C') C = val; };
+  const apply = (ch) => { if (ch === 'c' || ch === 'x' || ch === 't') mode = ch; else if (ch === 'z') gz = true; else if (ch === 'a') auto = true; else if (ch === 'v') v = true; else if (ch === 'j' || ch === 'J') { c.err(`tar: ${ch === 'j' ? 'bzip2' : 'xz'} compression is not supported here\n`); throw new Error('tar-abort'); } };
+  if (a.includes('--help') || a.includes('-?')) { c.out('Usage: tar [OPTION…] [FILE]…\nGNU \'tar\' saves many files together into a single tape or disk archive, and can\nrestore individual files from the archive.\n\nExamples:\n  tar -cf archive.tar foo bar  # Create archive.tar from files foo and bar.\n  tar -tvf archive.tar         # List all files in archive.tar verbosely.\n  tar -xf archive.tar          # Extract all files from archive.tar.\n\n Main operation mode:\n  -c, --create               create a new archive\n  -t, --list                 list the contents of an archive\n  -x, --extract, --get       extract files from an archive\n\n Compression options:\n  -a, --auto-compress        use archive suffix to determine the compression program\n  -z, --gzip, --gunzip, --ungzip   filter the archive through gzip\n\n Local file selection:\n  -C, --directory=DIR        change to directory DIR\n\n Informative output:\n  -v, --verbose              verbosely list files processed\n\n Device selection and switching:\n  -f, --file=ARCHIVE         use archive file or device ARCHIVE\n\n      --strip-components=NUMBER   strip NUMBER leading components from file names on extraction\n'); return 0; }
+  if (a.includes('--version')) { c.out('tar (GNU tar) 1.35\n'); return 0; }
+  try {
+    for (let i = 0; i < a.length; i++) {
+      const x = a[i];
+      if (x.startsWith('--')) {
+        const [k, val] = x.slice(2).split(/=(.*)/s);
+        if (long[k]) apply(long[k]); else if (k === 'file') { f = val != null ? val : a[++i]; hasF = true; } else if (k === 'directory') C = val != null ? val : a[++i]; else if (k === 'strip-components') strip = parseInt(val != null ? val : a[++i], 10) || 0; else if (k === 'exclude' || k === 'verbose') { if (val == null && k === 'exclude') i++; } else if (k === 'bzip2' || k === 'xz') { c.err(`tar: ${k} compression is not supported here\n`); return 2; } else { c.err(`tar: unrecognized option '${x}'\nTry 'tar --help' or 'tar --usage' for more information.\n`); return 64; }
+      } else if (x.startsWith('-') && x.length > 1 || (i === 0 && /^[a-zA-Z]+$/.test(x))) {
+        const s = x.startsWith('-') ? x.slice(1) : x;         for (let k = 0; k < s.length; k++) { const ch = s[k]; if (ch === 'f' || ch === 'C') { const rest = s.slice(k + 1); if (rest && x.startsWith('-')) { need(ch, rest); break; } need(ch, a[++i]); } else apply(ch); }
+      } else files.push(x);
+    }
+  } catch (e) { if (e.message === 'tar-abort') return 2; throw e; }
+  if (!mode) { c.err("tar: You must specify one of the '-Acdtrux', '--delete' or '--test-label' options\nTry 'tar --help' or 'tar --usage' for more information.\n"); return 2; }
+  if (f === '-' || (!hasF)) { c.err(mode === 'c' ? 'tar: Refusing to write archive contents to terminal (missing -f option?)\ntar: Error is not recoverable: exiting now\n' : 'tar: Refusing to read archive contents from terminal (missing -f option?)\ntar: Error is not recoverable: exiting now\n'); return 2; }
+  const base = C ? c.abs(C) : null, work = base || c.sh.cwd, arcPath = c.abs(f);
+  if (base && !(FS.node(base) && FS.node(base).t === 'd')) { c.err(`tar: ${C}: Cannot open: No such file or directory\ntar: Error is not recoverable: exiting now\n`); return 2; }
+  if (mode === 'c') {
+    if (!files.length) { c.err("tar: Cowardly refusing to create an empty archive\nTry 'tar --help' or 'tar --usage' for more information.\n"); return 2; }
+    if (auto && /\.(tgz|tar\.gz)$/i.test(f)) gz = true;
+    let warned = false; const names = files.map(x => { if (x.startsWith('/') && !warned) { warned = true; c.err("tar: Removing leading `/' from member names\n"); } return x; });
+    const { items, missing } = acItems(c, names, { who: 'tar', recurse: true, base: work, skip: arcPath }); let status = 0;
+    missing.forEach(m => { c.err(`tar: ${m}: Cannot stat: No such file or directory\n`); status = 2; });
+    if (missing.length && !items.length) { c.err('tar: Exiting with failure status due to previous errors\n'); return 2; }
+    if (v) items.forEach(i => c.out(i.path + (i.dir ? '/' : '') + '\n'));
+    let blob; try { blob = await Arc.create(gz ? 'tgz' : 'tar', items, {}); } catch (e) { c.err('tar: ' + e.message + '\n'); return 2; }
+    const r = await ArcOps.storeBlob(arcPath, blob); if (r !== true) { c.err(`tar: ${f}: Cannot open: Permission denied\ntar: Error is not recoverable: exiting now\n`); return 2; }
+    if (status) c.err('tar: Exiting with failure status due to previous errors\n'); return status;
+  }
+  const n = FS.node(arcPath); if (!n || n.t !== 'f') { c.err(`tar: ${f}: Cannot open: No such file or directory\ntar: Error is not recoverable: exiting now\n`); return 2; }
+  let arc; try { arc = await Arc.open(await Arc.fsBlob(arcPath), acBase(f)); } catch (e) { arc = null; }
+  if (gz && arc && arc.kind !== 'tgz') { c.err(`\ngzip: stdin: not in gzip format\ntar: Child returned status 1\ntar: Error is not recoverable: exiting now\n`); return 2; }
+  if (!arc || (arc.kind !== 'tar' && arc.kind !== 'tgz')) { c.err('tar: This does not look like a tar archive\ntar: Skipping to next header\ntar: Exiting with failure status due to previous errors\n'); return 2; }
+  const wanted = files.map(x => x.replace(/\/+$/, '')); let ents = arc.entries.filter(e => !wanted.length || wanted.some(w => e.path === w || e.path.startsWith(w + '/')));
+  if (wanted.length) { const miss = wanted.filter(w => !arc.entries.some(e => e.path === w || e.path.startsWith(w + '/'))); if (miss.length) { miss.forEach(m => c.err(`tar: ${m}: Not found in archive\n`)); c.err('tar: Exiting with failure status due to previous errors\n'); return 2; } }
+  if (mode === 't') {
+    ents.forEach(e => { if (!v) c.out(e.path + (e.dir ? '/' : '') + '\n'); else c.out(`${acModeStr(e)} ${c.sh.user}/${c.sh.user} ${String(e.size).padStart(9)} ${acTime(e.mtime)} ${e.path}${e.dir ? '/' : ''}${e.link ? ' -> ' + (e.linkname || '') : ''}\n`); });
+    return 0;
+  }
+  if (strip) ents = ents.map(e => Object.assign({}, e, { path: e.path.split('/').slice(strip).join('/') })).filter(e => e.path);
+  let failed = 0; const orig = new Map(arc.entries.map(e => [e.off, e.path]));
+  const res = await Arc.extractTo(arc, ents, work, { conflict: 'replace', onEntry: (e, rel, st, msg) => { if (st === 'error') { failed++; c.err(`tar: ${rel}: Cannot open: ${msg}\n`); } else if (v) c.out((strip ? rel : e.path) + (e.dir ? '/' : '') + '\n'); } });
+  if (failed) { c.err('tar: Exiting with failure status due to previous errors\n'); return 2; } return 0;
+});
+
+/* ---------- gzip / gunzip / zcat ---------- */
+def(['gzip', 'gunzip', 'zcat'], async (c) => {
+  const a = c.args; let dec = c.argv0 !== 'gzip', keep = false, cat = c.argv0 === 'zcat', force = false, v = false, lst = false, tst = false; const files = [];
+  if (a.includes('--help') || a.includes('-h')) { c.out(`Usage: ${c.argv0} [OPTION]... [FILE]...\nCompress or uncompress FILEs (by default, compress FILES in-place).\n\nMandatory arguments to long options are mandatory for short options too.\n\n  -c, --stdout      write on standard output, keep original files unchanged\n  -d, --decompress  decompress\n  -f, --force       force overwrite of output file and compress links\n  -k, --keep        keep (don't delete) input files\n  -l, --list        list compressed file contents\n  -t, --test        test compressed file integrity\n  -v, --verbose     verbose mode\n  -1, --fast        compress faster\n  -9, --best        compress better\n`); return 0; }
+  if (a.includes('-V') || a.includes('--version')) { c.out('gzip 1.13\n'); return 0; }
+  for (const x of a) {
+    if (x === '--') continue; if (x.startsWith('--')) { const k = x.slice(2); if (k === 'decompress' || k === 'uncompress') dec = true; else if (k === 'stdout' || k === 'to-stdout') cat = true; else if (k === 'keep') keep = true; else if (k === 'force') force = true; else if (k === 'verbose') v = true; else if (k === 'list') lst = true; else if (k === 'test') tst = true; else if (k !== 'fast' && k !== 'best') { c.err(`${c.argv0}: unrecognized option '${x}'\nTry \`${c.argv0} --help' for more information.\n`); return 1; } }
+    else if (x.startsWith('-') && x.length > 1) { for (const ch of x.slice(1)) { if (ch === 'd') dec = true; else if (ch === 'c') cat = true; else if (ch === 'k') keep = true; else if (ch === 'f') force = true; else if (ch === 'v') v = true; else if (ch === 'l') lst = true; else if (ch === 't') tst = true; } }
+    else files.push(x);
+  }
+  if (!files.length) { c.err(`${c.argv0}: compressed data ${dec ? 'not read from' : 'not written to'} a terminal. Use -f to force ${dec ? 'decompression' : 'compression'}.\nFor help, type: ${c.argv0} -h\n`); return 1; }
+  let status = 0;
+  if (lst) c.out('         compressed        uncompressed  ratio uncompressed_name\n');
+  let totC = 0, totU = 0;
+  for (const f of files) {
+    const p = c.abs(f), n = FS.node(p);
+    if (!n) { c.err(`${c.argv0}: ${f}: No such file or directory\n`); status = 1; continue; }
+    if (n.t === 'd') { c.err(`${c.argv0}: ${f} is a directory -- ignored\n`); status = status || 2; continue; }
+    const blob = await Arc.fsBlob(p), u8 = await acBytes(blob);
+    if (lst || tst || dec) {
+      if (!(u8[0] === 0x1f && u8[1] === 0x8b)) { c.err(`${c.argv0}: ${f}: not in gzip format\n`); status = 1; continue; }
+      let raw; try { raw = await Arc.gunzip(u8); } catch (e) { c.err(`${c.argv0}: ${f}: invalid compressed data--format violated\n`); status = 1; continue; }
+      if (lst) { totC += u8.length; totU += raw.length; const r = raw.length ? (100 - u8.length * 100 / raw.length) : 0; c.out(String(u8.length).padStart(19) + String(raw.length).padStart(20) + ' ' + (r.toFixed(1) + '%').padStart(6) + ' ' + f.replace(/\.(gz|z)$/i, '') + '\n'); continue; }
+      if (tst) { if (v) c.out(`${f}:\t OK\n`); continue; }
+      if (cat) { c.out(new TextDecoder().decode(raw)); continue; }
+      const m = /\.(gz|z|tgz|taz)$/i.exec(f); if (!m) { c.err(`${c.argv0}: ${f}: unknown suffix -- ignored\n`); status = status || 2; continue; }
+      const outName = /^(tgz|taz)$/i.test(m[1]) ? f.slice(0, -m[0].length) + '.tar' : f.slice(0, -m[0].length), outP = c.abs(outName);
+      if (FS.node(outP) && !force) { c.err(`${c.argv0}: ${outName} already exists; not overwritten\n`); status = status || 2; continue; }
+      const r = await Arc.storeBytes(outP, raw, n.m); if (r !== true) { c.err(`${c.argv0}: ${outName}: Permission denied\n`); status = 1; continue; }
+      if (v) c.out(`${f}:\t${(raw.length ? 100 - u8.length * 100 / raw.length : 0).toFixed(1)}% -- replaced with ${outName}\n`);
+      if (!keep) FS.remove(p); continue;
+    }
+    if (/\.gz$/i.test(f) && !force) { c.err(`${c.argv0}: ${f} already has .gz suffix -- unchanged\n`); status = status || 2; continue; }
+    if (cat && !force) { c.err(`${c.argv0}: compressed data not written to a terminal. Use -f to force compression.\nFor help, type: ${c.argv0} -h\n`); return 1; }
+    const outName = f + '.gz', outP = c.abs(outName);
+    if (FS.node(outP) && !force) { c.err(`${c.argv0}: ${outName} already exists; not overwritten\n`); status = status || 2; continue; }
+    const gzb = await Arc.gzipBlob(u8), r = await ArcOps.storeBlob(outP, gzb); if (r !== true) { c.err(`${c.argv0}: ${outName}: Permission denied\n`); status = 1; continue; }
+    if (v) c.out(`${f}:\t${(u8.length ? 100 - gzb.size * 100 / u8.length : 0).toFixed(1)}% -- replaced with ${outName}\n`);
+    if (!keep) FS.remove(p);
+  }
+  if (lst && files.length > 1) c.out(String(totC).padStart(19) + String(totU).padStart(20) + ' ' + ((totU ? 100 - totC * 100 / totU : 0).toFixed(1) + '%').padStart(6) + ' (totals)\n');
+  return status;
+});
+
+/* ---------- file-roller ---------- */
+def('file-roller', async (c) => {
+  const a = c.args; let here = false, to = null; const files = [];
+  if (a.includes('--help')) { c.out('Usage:\n  file-roller [OPTION…] [FILE…] - Create and modify an archive\n\nHelp Options:\n  -?, --help                 Show help options\n\nApplication Options:\n  -h, --extract-here         Extract archives to the archive folder and quit the program\n  -f, --extract-to=FOLDER    Extract archives to the specified folder and quit the program\n  --version                  Show version\n'); return 0; }
+  if (a.includes('--version')) { c.out('File Roller 44.6\n'); return 0; }
+  for (let i = 0; i < a.length; i++) { const x = a[i]; if (x === '-h' || x === '--extract-here') here = true; else if (x === '-f') to = a[++i]; else if (x.startsWith('--extract-to=')) to = x.slice(13); else if (x === '--extract-to') to = a[++i]; else if (x.startsWith('-')) { c.err(`Unknown option ${x}\n`); return 1; } else files.push(x); }
+  for (const f of files) { const n = FS.node(c.abs(f)); if (!n || n.t !== 'f') { c.err(`file-roller: ${f}: No such file or directory\n`); return 1; } }
+  if (here || to) {
+    if (!files.length) { c.err('file-roller: no archives given\n'); return 1; }
+    for (const f of files) {
+      const p = c.abs(f); let ld; try { ld = await ArcOps.load(p); } catch (e) { c.err(`file-roller: ${f}: ${e.message}\n`); return 1; }
+      const dest = to ? c.abs(to) : ArcOps.dirOf(p);
+      try { const r = await ArcOps.run(ld.arc, ld.arc.entries, dest, { dialog: async () => ({ button: null }), cancel: () => false }, { pw: null, conflict: 'rename' }); if (!r) { c.err(`file-roller: ${f}: password required\n`); return 1; } c.out(ArcOps.summary(r, dest) + '\n'); } catch (e) { c.err(`file-roller: ${e.message}\n`); return 1; }
+    }
+    return 0;
+  }
+  if (!files.length) WM.open('file-roller', {}); else files.forEach(f => WM.open('file-roller', { path: c.abs(f) }));
+  return 0;
+});
+
+/* ---- 77-archive.js ---- */
+'use strict';
+/* =====================================================================
+   Archive Manager (File Roller)
+   ArcOps  – shared helpers used by the app, the Files app and the terminal
+   Apps    – 'file-roller': browse, open, extract, add to and delete from ZIP / TAR / TAR.GZ / GZ archives
+   ===================================================================== */
+const AR_NAME_RE = /\.(zip|tar|tgz|taz|gz|tar\.gz|jar)$/i;
+const ARC_FORMATS = [['zip', '.zip', 'ZIP', 'zip'], ['tgz', '.tar.gz', 'Compressed TAR (gzip)', 'tar.gz'], ['tar', '.tar', 'TAR (uncompressed)', 'tar']];
+
+function arIcon(name, size = 18) {
+  const P = {
+    extract: '<path d="M4.5 12.5V18a2 2 0 002 2h11a2 2 0 002-2v-5.5"/><path d="M12 3.8v10.2M8.2 10.4L12 14.2l3.8-3.8"/>',
+    add: '<path d="M4.5 12.5V18a2 2 0 002 2h11a2 2 0 002-2v-5.5"/><path d="M12 14V4M8.2 7.6L12 3.8l3.8 3.8"/>',
+    up: '<path d="M12 19V6M6.5 11.5L12 6l5.5 5.5"/>',
+    open: '<path d="M3.5 7.5a2 2 0 012-2h4l2 2h7a2 2 0 012 2v8a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/>',
+    box: '<rect x="3.5" y="4.5" width="17" height="5" rx="1.4"/><path d="M5 9.5V18a1.8 1.8 0 001.8 1.8h10.4A1.8 1.8 0 0019 18V9.5M10 13.5h4"/>',
+    lock: '<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/>',
+  };
+  if (!P[name]) return ic(name, size);
+  const s = document.createElementNS(NS_SVG, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', size); s.setAttribute('height', size); s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '1.9'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = P[name]; return s;
+}
+
+const ArcOps = (() => {
+  const dirOf = (p) => p.slice(0, p.lastIndexOf('/')) || '/', baseOf = (p) => p.split('/').pop();
+  const stem = (n) => n.replace(/\.(tar\.gz|tgz|taz|tar|zip|gz|jar)$/i, '') || n;
+  const expand = (p) => { p = String(p || '').trim(); if (p === '~') p = HOME(); else if (p.startsWith('~/')) p = HOME() + p.slice(1); return FS.norm(p); };
+  const arWhen = (ts) => { if (!ts) return '—'; const d = new Date(ts); return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear() + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+
+  async function load(path) {
+    const n = FS.node(path); if (!n || n.t !== 'f') throw new Arc.ArcError('“' + baseOf(path) + '” does not exist', 'missing');
+    const blob = await Arc.fsBlob(path); return { blob, arc: await Arc.open(blob, baseOf(path)) };
+  }
+  async function storeBlob(path, blob) {                       // Blob -> FS node (data URL, or a blob URL for big files)
+    const mime = blob.type || Arc.mimeFor(path), big = blob.size > 4000000;
+    const content = big ? URL.createObjectURL(blob) : await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
+    const r = FS.write(path, content, false, { mime, size: blob.size, volatile: blob.size > 250000, m: Date.now() });
+    return r === true ? true : (r || 'could not be saved');
+  }
+  async function askPassword(dialog, name, again) {
+    const r = await dialog({ title: again ? 'Wrong Password' : 'Password Required', body: h('p.dlg-text', again ? 'That password is not correct. Please try again.' : '“' + name + '” is password protected. Enter the password to unpack it.'), input: { type: 'password', value: '', placeholder: 'Password' }, buttons: [{ label: 'Cancel', value: null }, { label: 'Unlock', kind: 'suggested', value: 'ok' }] });
+    return r.button === 'ok' && r.value ? r.value : null;
+  }
+  /* make sure `ctx.pw` works for the first encrypted entry (asks as often as needed); returns false when the user gives up */
+  async function unlock(arc, entries, ctx, dialog) {
+    const probe = entries.find(e => e.enc && !e.dir && e.size); if (!probe) return true;
+    for (let i = 0; i < 12; i++) {
+      try { await arc.read(probe, ctx.pw); return true; }
+      catch (e) { if (!(e && e.code === 'password')) throw e; const pw = await askPassword(dialog, arc.name, ctx.pw != null); if (pw == null) return false; ctx.pw = pw; }
+    }
+    return false;
+  }
+  const entriesFor = (arc, items) => {                         // items are listDir() rows; keep the paths relative to the folder they came from
+    const out = [], seen = new Set();
+    items.forEach(it => { const base = dirOf2(it.path); Arc.under(arc, it.path).forEach(e => { if (seen.has(e.path)) return; seen.add(e.path); out.push(Object.assign({}, e, { path: base ? e.path.slice(base.length + 1) : e.path })); }); });
+    return out;
+  };
+  const dirOf2 = (p) => { const i = p.lastIndexOf('/'); return i < 0 ? '' : p.slice(0, i); };
+  const topLevel = (arc) => new Set(arc.entries.map(e => e.path.split('/')[0])).size;
+
+  async function extractDialog(dialog, o) {                    // -> { dest, makeFolder, only, conflict } | null
+    const quick = [['Home', HOME()], ['Documents', HOME() + '/Documents'], ['Downloads', HOME() + '/Downloads'], ['Desktop', HOME() + '/Desktop']];
+    if (o.archiveDir && !quick.some(q => q[1] === o.archiveDir)) quick.unshift(['Archive’s folder', o.archiveDir]);
+    const dest = h('input.entry-input.ar-dest', { type: 'text', value: o.dest.replace(HOME(), '~'), spellcheck: 'false', 'aria-label': 'Destination folder' });
+    const chips = h('div.ar-chips', quick.map(([l, p]) => h('button.ar-chip', { type: 'button', onclick: () => { dest.value = p.replace(HOME(), '~'); dest.focus(); } }, l)));
+    const mk = h('input', { type: 'checkbox', checked: !!o.makeFolder }), only = { v: o.hasSel ? 'sel' : 'all' }, conflict = { v: 'rename' };
+    const seg = (name, opts, st) => { const row = h('div.ar-seg', { role: 'radiogroup', 'aria-label': name }); const paint = () => [...row.children].forEach(b => { b.classList.toggle('on', b.dataset.v === st.v); b.setAttribute('aria-checked', b.dataset.v === st.v); }); opts.forEach(([v, l, dis]) => row.append(h('button', { type: 'button', role: 'radio', dataset: { v }, disabled: !!dis, onclick: () => { st.v = v; paint(); } }, l))); paint(); return row; };
+    const body = h('div.ar-xdlg', h('label.ar-lbl', 'Extract to'), dest, chips,
+      h('label.ar-chk', mk, h('span', 'Create a folder named “' + stem(o.name) + '”')),
+      h('label.ar-lbl', 'Files'), seg('Files to extract', [['all', 'All files'], ['sel', 'Selected files', !o.hasSel]], only),
+      h('label.ar-lbl', 'If a file already exists'), seg('Existing files', [['rename', 'Keep both'], ['replace', 'Replace'], ['skip', 'Skip']], conflict));
+    dest.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const b = body.closest('.dlg') && body.closest('.dlg').querySelector('.dlg-btn.suggested'); b && b.click(); } });
+    setTimeout(() => { dest.focus(); dest.select(); }, 40);
+    for (;;) {
+      const r = await dialog({ title: 'Extract', body, buttons: [{ label: 'Cancel', value: null }, { label: 'Extract', kind: 'suggested', value: 'ok' }] });
+      if (r.button !== 'ok') return null;
+      const d = expand(dest.value), n = FS.node(d);
+      if (!dest.value.trim() || (n && n.t !== 'd')) { dest.style.outline = '2px solid var(--destructive, #c01c28)'; dest.title = 'Choose a folder'; continue; }
+      return { dest: d, makeFolder: mk.checked, only: only.v, conflict: conflict.v };
+    }
+  }
+  /* the whole flow: password, folder, progress, summary. `ui` = { dialog, toast, progress(text,frac), cancel() } */
+  async function run(arc, entries, dest, ui, ctx, name) {
+    if (!(await unlock(arc, entries, ctx, ui.dialog))) return null;
+    const t0 = Date.now(); let res;
+    try { res = await Arc.extractTo(arc, entries, dest, { password: ctx.pw, conflict: ctx.conflict || 'rename', cancel: ui.cancel, onProgress: (d, n, rel) => ui.progress && ui.progress('Extracting “' + baseOf(rel) + '”', n ? d / n : 1) }); }
+    catch (e) { if (e && e.code === 'password') throw new Arc.ArcError('A file in “' + (name || arc.name) + '” uses a different password', 'password'); throw e; }
+    res.ms = Date.now() - t0; return res;
+  }
+  const summary = (r, dest) => {
+    const parts = []; if (r.files) parts.push(r.files + (r.files === 1 ? ' file' : ' files')); if (!r.files && r.dirs) parts.push(r.dirs + (r.dirs === 1 ? ' folder' : ' folders'));
+    let t = r.cancelled ? 'Extraction cancelled' : (parts.length ? 'Extracted ' + parts.join(', ') + ' to “' + baseOf(dest) + '”' : 'Nothing was extracted');
+    if (r.errors.length) t += ' — ' + r.errors.length + ' failed'; return t;
+  };
+  /* “Extract Here”: unpack next to the archive; a new folder only when the archive has several top-level items */
+  async function extractHere(path, ui) {
+    let ld; try { ld = await load(path); } catch (e) { ui.toast((e && e.message) || 'Could not open the archive'); return null; }
+    const dir = dirOf(path), ctx = { pw: null, conflict: 'rename' }, multi = topLevel(ld.arc) > 1;
+    let dest = dir; if (multi) dest = dir + '/' + FS.uniqueName(dir, stem(baseOf(path)));
+    ui.toast('Extracting “' + baseOf(path) + '”…');
+    try { const r = await run(ld.arc, ld.arc.entries, dest, ui, ctx); if (!r) return null; ui.toast(summary(r, dest), { button: 'Show in Files', onbutton: () => WM.open('files', { path: multi ? dest : dir }) }); return r; }
+    catch (e) { ui.toast((e && e.message) || 'Extraction failed'); return null; }
+  }
+  async function extractTo(path, ui) {
+    let ld; try { ld = await load(path); } catch (e) { ui.toast((e && e.message) || 'Could not open the archive'); return null; }
+    const dir = dirOf(path), o = await extractDialog(ui.dialog, { name: baseOf(path), dest: dir, archiveDir: dir, makeFolder: topLevel(ld.arc) > 1, hasSel: false });
+    if (!o) return null; const dest = o.makeFolder ? o.dest + '/' + FS.uniqueName(o.dest, stem(baseOf(path))) : o.dest;
+    try { const r = await run(ld.arc, ld.arc.entries, dest, ui, { pw: null, conflict: o.conflict }); if (!r) return null; ui.toast(summary(r, dest), { button: 'Show in Files', onbutton: () => WM.open('files', { path: dest }) }); return r; }
+    catch (e) { ui.toast((e && e.message) || 'Extraction failed'); return null; }
+  }
+  /* “Compress…”: name + format (+ optional ZIP password) -> new archive next to the first item */
+  async function compressDialog(dialog, paths) {
+    const first = baseOf(paths[0]), n0 = FS.node(paths[0]), def = paths.length === 1 ? (n0.t === 'd' ? first : (first.replace(/\.[^.]+$/, '') || first)) : 'Archive';
+    const fmt = { v: 'zip' }, name = h('input.entry-input', { type: 'text', value: def, spellcheck: 'false', 'aria-label': 'Archive name' }), pw = h('input.entry-input', { type: 'password', placeholder: 'Password (optional, ZIP only)', 'aria-label': 'Password', autocomplete: 'off' });
+    const row = h('div.ar-seg.ar-fmts', { role: 'radiogroup', 'aria-label': 'Format' }); const ext = h('span.ar-ext', '.zip');
+    const paint = () => { [...row.children].forEach(b => { b.classList.toggle('on', b.dataset.v === fmt.v); b.setAttribute('aria-checked', b.dataset.v === fmt.v); }); ext.textContent = ARC_FORMATS.find(f => f[0] === fmt.v)[1]; pw.disabled = fmt.v !== 'zip'; pw.style.opacity = fmt.v === 'zip' ? '' : '.45'; };
+    ARC_FORMATS.forEach(([v, e, l]) => row.append(h('button', { type: 'button', role: 'radio', dataset: { v }, title: l, onclick: () => { fmt.v = v; paint(); } }, e))); paint();
+    const body = h('div.ar-xdlg', h('label.ar-lbl', 'Archive name'), h('div.ar-namerow', name, ext), h('label.ar-lbl', 'Format'), row, h('label.ar-lbl', 'Password'), pw, h('p.ar-note', 'Compressing ' + (paths.length === 1 ? '“' + first + '”' : paths.length + ' items') + '.'));
+    const go = (e) => { if (e.key === 'Enter') { e.preventDefault(); const b = body.closest('.dlg') && body.closest('.dlg').querySelector('.dlg-btn.suggested'); b && b.click(); } }; name.addEventListener('keydown', go); pw.addEventListener('keydown', go);
+    setTimeout(() => { name.focus(); name.select(); }, 40);
+    for (;;) {
+      const r = await dialog({ title: 'Compress', body, buttons: [{ label: 'Cancel', value: null }, { label: 'Create', kind: 'suggested', value: 'ok' }] });
+      if (r.button !== 'ok') return null;
+      const nm = name.value.trim().replace(/[\/\0]/g, '_'); if (!nm || nm === '.' || nm === '..') { name.style.outline = '2px solid var(--destructive, #c01c28)'; continue; }
+      return { name: nm, kind: fmt.v, ext: ARC_FORMATS.find(f => f[0] === fmt.v)[1], password: fmt.v === 'zip' && pw.value ? pw.value : null };
+    }
+  }
+  async function compress(paths, ui) {
+    paths = paths.filter(p => FS.node(p)); if (!paths.length) return null;
+    const o = await compressDialog(ui.dialog, paths); if (!o) return null;
+    const dir = dirOf(paths[0]), out = dir + '/' + FS.uniqueName(dir, o.name + o.ext);
+    ui.toast('Compressing…');
+    try {
+      const items = Arc.gather(paths); if (!items.length) throw new Arc.ArcError('there is nothing to compress');
+      const blob = await Arc.create(o.kind, items, { password: o.password, onProgress: (d, n, nm) => ui.progress && ui.progress('Adding “' + baseOf(nm) + '”', d / n) });
+      const r = await storeBlob(out, blob); if (r !== true) throw new Arc.ArcError('could not save the archive (' + r + ')');
+      ui.toast('Created “' + baseOf(out) + '” (' + fmtBytes(blob.size) + ')', { button: 'Show in Files', onbutton: () => WM.open('files', { path: dir }) }); return out;
+    } catch (e) { ui.toast('Compress failed: ' + ((e && e.message) || e)); return null; }
+  }
+  return { load, storeBlob, askPassword, unlock, entriesFor, extractDialog, run, summary, extractHere, extractTo, compress, compressDialog, topLevel, dirOf, baseOf, stem, expand, arWhen };
+})();
+
+/* =====================================================================
+   The app
+   ===================================================================== */
+Apps.register({
+  id: 'file-roller', name: 'Archive Manager', exec: 'file-roller', keywords: ['zip', 'unzip', 'tar', 'gzip', 'archive', 'compress', 'extract', 'file roller', 'tgz', 'unpack', 'decompress'], size: [820, 580], min: [420, 360], folder: 'utilities',
+  create(win, args) {
+    win.el.classList.add('ar-win');
+    let destroyed = false, A = null, view = 'empty', info = null, busy = null, search = false, hadDlg = false, needFocus = true;
+    const main = h('div.ar', { tabindex: -1 });
+    win.body.append(main);
+
+    /* ---------- header ---------- */
+    const openBtn = btn('Open', { icon: 'open', title: 'Open Archive (Ctrl+O)', onclick: () => openDialog() });
+    const extractBtn = h('button.btn.suggested.ar-xbtn', { type: 'button', title: 'Extract (Ctrl+E)', onclick: () => extractFlow() }, arIcon('extract', 16), h('span', 'Extract'));
+    const addBtn = btn(null, { icon: 'plus', title: 'Add Files (Ctrl+Shift+A)', onclick: () => addDialog() });
+    const searchBtn = btn(null, { icon: 'search', title: 'Search (Ctrl+F)', onclick: () => toggleSearch() });
+    const menuBtn = btn(null, { icon: 'menu', title: 'Main Menu', onclick: (e) => mainMenu(e.currentTarget) });
+    const title = h('span.hb-title', 'Archive Manager'), sub = h('span.ar-sub', '');
+    win.header({ start: [openBtn, extractBtn, addBtn], center: h('div.ar-title', title, sub), end: [searchBtn, menuBtn] });
+    const setBar = () => {
+      const has = !!A && view === 'list'; extractBtn.hidden = !has; searchBtn.hidden = !has; addBtn.hidden = !(has && canModify());
+      title.textContent = A ? A.name : 'Archive Manager'; sub.textContent = A ? [A.arc.label, fmtBytes(A.blobSize)].join(' · ') : '';
+    };
+    const canModify = () => !!(A && A.path && A.arc.writable && !A.arc.encrypted);
+
+    /* ---------- helpers ---------- */
+    const hadFocus = () => win.el.contains(document.activeElement) || (win.el.classList.contains('focused') && (!document.activeElement || document.activeElement === document.body));
+    const focusList = () => { if (destroyed) return; const t = $('.ar-list', main) || main; try { t.focus({ preventScroll: true }); } catch (e) { } };
+    const dlg = (o) => { hadDlg = true; return win.dialog(o).then((r) => { hadDlg = false; setTimeout(focusList, 0); return r; }); };
+    const toast = (t, o) => { if (!destroyed) win.toast(t, o); };
+    const ui = () => ({ dialog: dlg, toast, progress: (t, f) => setBusy({ text: t, frac: f, cancel: busy && busy.cancel }), cancel: () => !!(busy && busy.cancelled) });
+    function setBusy(b) { if (destroyed) return; if (b) { busy = Object.assign(busy || {}, b); } else busy = null; paintBusy(); }
+    function paintBusy() {
+      let el = $('.ar-busy', win.body);
+      if (!busy) { el && el.remove(); return; }
+      if (!el) { el = h('div.ar-busy', { role: 'status', 'aria-live': 'polite' }, h('div.ar-bcard', h('div.sr-spin'), h('div.ar-btext'), h('div.ar-bar', h('i')), h('div.ar-bbtns'))); win.body.append(el); }
+      $('.ar-btext', el).textContent = busy.text || 'Working…';
+      const bar = $('.ar-bar', el); bar.style.display = busy.frac != null ? '' : 'none'; if (busy.frac != null) $('i', bar).style.width = Math.round(Math.max(0, Math.min(1, busy.frac)) * 100) + '%';
+      const bb = $('.ar-bbtns', el); if (busy.cancel && !busy.cancelled && !bb.firstChild) bb.append(btn('Cancel', { onclick: () => { busy.cancelled = true; bb.textContent = ''; $('.ar-btext', el).textContent = 'Cancelling…'; } }));
+    }
+    const nap = () => new Promise(r => setTimeout(r, 0));
+
+    /* ---------- loading ---------- */
+    async function openBlob(blob, name, path) {
+      if (destroyed) return; view = 'busy'; A = null; render(); setBusy({ text: 'Opening “' + name + '”…', frac: null });
+      try {
+        const arc = await Arc.open(blob, name); if (destroyed) return;
+        A = { arc, name, path: path || null, blob, blobSize: blob.size, pw: null, cwd: '', sel: new Set(), anchor: null, sortKey: 'name', sortDir: 1, q: '' }; search = false; view = 'list';
+      } catch (e) { view = 'error'; A = null; info = { name, code: e && e.code, text: (e && e.message) || String(e) }; }
+      setBusy(null); render();
+    }
+    async function openPathArc(p) {
+      view = 'busy'; render(); setBusy({ text: 'Opening “' + ArcOps.baseOf(p) + '”…', frac: null });
+      try { const blob = await Arc.fsBlob(p); setBusy(null); await openBlob(blob, ArcOps.baseOf(p), p); }
+      catch (e) { setBusy(null); view = 'error'; A = null; info = { name: ArcOps.baseOf(p), code: 'bad', text: (e && e.message) || String(e) }; render(); }
+    }
+
+    /* ---------- the list ---------- */
+    const COLS = [['name', 'Name'], ['size', 'Size'], ['type', 'Type'], ['mtime', 'Modified']];
+    const typeOf = (it) => it.dir ? 'Folder' : Arc.humanType(it.entry || { path: it.name });
+    function rows() {
+      if (!A) return [];
+      let list;
+      if (A.q) { const q = A.q.toLowerCase(); list = A.arc.entries.filter(e => !e.dir && e.path.split('/').pop().toLowerCase().includes(q)).map(e => ({ name: e.path.split('/').pop(), path: e.path, dir: false, size: e.size, mtime: e.mtime, entry: e, count: 0, loc: dirOf2(e.path) })); }
+      else list = Arc.listDir(A.arc, A.cwd);
+      const k = A.sortKey, d = A.sortDir, cmp = { name: (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }), size: (a, b) => a.size - b.size, type: (a, b) => typeOf(a).localeCompare(typeOf(b)) || a.name.localeCompare(b.name), mtime: (a, b) => a.mtime - b.mtime }[k];
+      return list.sort((a, b) => (b.dir - a.dir) || d * cmp(a, b) || a.name.localeCompare(b.name));
+    }
+    const dirOf2 = (p) => { const i = p.lastIndexOf('/'); return i < 0 ? '' : p.slice(0, i); };
+    let shown = [];
+
+    function render() {
+      if (destroyed) return; const first = needFocus && view !== 'busy' && win.el.classList.contains('focused'), keep = hadFocus() || first; if (first) needFocus = false; setBar(); clear(main);
+      try { draw(); } finally { if (keep && !hadDlg) focusList(); }
+    }
+    function draw() {
+      if (view === 'busy') return;
+      if (view === 'error') {
+        const unsup = info && info.code === 'unsupported';
+        main.append(h('div.status-page', h('div.ar-bigicon', arIcon(unsup ? 'box' : 'alert', 44)), h('h2', unsup ? 'Can’t Open This Archive' : 'Couldn’t Open “' + (info && info.name) + '”'), h('p', (() => { let t = (info && info.text) || ''; t = t.charAt(0).toUpperCase() + t.slice(1); return t && !/[.!?]$/.test(t) ? t + '.' : t; })()), h('div.ar-errbtns', btn('Open Another Archive…', { kind: 'suggested', onclick: () => openDialog() }))));
+        return;
+      }
+      if (!A) {
+        main.append(h('div.status-page.ar-empty', h('div.ar-bigicon', arIcon('box', 44)), h('h2', 'Archive Manager'), h('p', 'Open an archive to see what’s inside it and unpack it. ZIP, TAR, TAR.GZ and GZ files are supported.'),
+          h('div.ar-errbtns', btn('Open Archive…', { kind: 'suggested', onclick: () => openDialog() })), h('p.ar-hint', 'You can also drop an archive here, or double-click one in Files.')));
+        return;
+      }
+      const crumbs = h('div.ar-crumbs', { role: 'navigation', 'aria-label': 'Location in archive' });
+      const up = btn(null, { icon: 'arrow-up', title: 'Up (Alt+Up)', onclick: () => goUp() }); up.disabled = !A.cwd || !!A.q; up.classList.add('ar-up');
+      const addCrumb = (label, path, last) => { crumbs.append(h('button.ar-crumb', { type: 'button', class: last ? 'cur' : '', 'aria-current': last ? 'page' : null, onclick: () => cd(path) }, label)); if (!last) crumbs.append(h('span.ar-sep', '›')); };
+      const parts = A.cwd ? A.cwd.split('/') : []; addCrumb(A.arc.kind === 'gz' ? A.name : A.name.replace(/\.(tar\.gz|tgz|tar|zip|gz)$/i, ''), '', !parts.length);
+      parts.forEach((p, i) => addCrumb(p, parts.slice(0, i + 1).join('/'), i === parts.length - 1));
+      const sbox = h('input.entry-input.ar-search', { type: 'search', placeholder: 'Search in archive', value: A.q, 'aria-label': 'Search in archive', spellcheck: 'false', oninput: (e) => { A.q = e.target.value; A.sel.clear(); paintList(); setUp(); }, onkeydown: (e) => { if (e.key === 'Escape') { e.stopPropagation(); toggleSearch(false); } else if (e.key === 'ArrowDown') { e.preventDefault(); focusList(); } } });
+      const bar = h('div.ar-pathbar', up, crumbs, search ? sbox : null);
+      if (A.arc.encrypted) bar.append(h('span.ar-lock', { title: 'Some files in this archive are password protected' }, arIcon('lock', 15)));
+      const head = h('div.ar-head', { role: 'row' }, COLS.map(([k, l]) => h('button.ar-hc', { type: 'button', class: 'c-' + k + (A.sortKey === k ? ' on' : ''), 'aria-sort': A.sortKey === k ? (A.sortDir > 0 ? 'ascending' : 'descending') : 'none', onclick: () => { if (A.sortKey === k) A.sortDir *= -1; else { A.sortKey = k; A.sortDir = 1; } paintList(); paintHead(); } }, l, h('span.ar-arrow', A.sortKey === k ? (A.sortDir > 0 ? '▲' : '▼') : ''))));
+      const list = h('div.ar-list', { tabindex: 0, role: 'grid', 'aria-label': 'Archive contents', 'aria-multiselectable': 'true' });
+      const status = h('div.ar-status');
+      main.append(bar, head, list, status); bindList(list); paintList(); if (search) setTimeout(() => { const s = $('.ar-search', main); s && s.focus(); }, 0);
+    }
+    const setUp = () => { const u = $('.ar-up', main); if (u) u.disabled = !A.cwd || !!A.q; };
+    function paintHead() { $$('.ar-hc', main).forEach(b => { const k = b.className.match(/c-(\w+)/)[1]; b.classList.toggle('on', A.sortKey === k); const ar = $('.ar-arrow', b); ar.textContent = A.sortKey === k ? (A.sortDir > 0 ? '▲' : '▼') : ''; b.setAttribute('aria-sort', A.sortKey === k ? (A.sortDir > 0 ? 'ascending' : 'descending') : 'none'); }); }
+    function iconFor(it) { return it.dir ? folderIcon('default', 24) : fileTypeIcon(fileKind(it.name), 24); }
+    function paintList() {
+      const list = $('.ar-list', main); if (!list || !A) return; list.textContent = ''; shown = rows();
+      if (!shown.length) { list.append(h('div.ar-none', A.q ? 'No matching files' : 'This folder is empty')); paintStatus(); return; }
+      const frag = document.createDocumentFragment();
+      shown.forEach(it => frag.append(h('div.ar-row', { role: 'row', class: A.sel.has(it.path) ? 'sel' : '', 'aria-selected': A.sel.has(it.path), dataset: { path: it.path } },
+        h('div.ar-c.c-name', h('span.ar-ico', iconFor(it)), h('span.ar-nm', h('span.ar-n', it.name), it.loc ? h('small.ar-loc', it.loc) : null, it.entry && it.entry.enc ? h('span.ar-enc', { title: 'Password protected' }, arIcon('lock', 12)) : null)),
+        h('div.ar-c.c-size', it.dir ? it.count + (it.count === 1 ? ' item' : ' items') : fmtBytes(it.size)),
+        h('div.ar-c.c-type', typeOf(it)), h('div.ar-c.c-mtime', ArcOps.arWhen(it.mtime)))));
+      list.append(frag); paintStatus();
+    }
+    function paintStatus() {
+      const st = $('.ar-status', main); if (!st || !A) return; const sel = shown.filter(it => A.sel.has(it.path));
+      if (sel.length) { const bytes = sel.reduce((a, it) => a + (it.size || 0), 0); st.textContent = sel.length + ' of ' + shown.length + ' selected' + (bytes ? ' (' + fmtBytes(bytes) + ')' : ''); }
+      else { const files = A.arc.entries.filter(e => !e.dir).length, bytes = A.arc.entries.reduce((a, e) => a + (e.dir ? 0 : e.size), 0); st.textContent = shown.length + (shown.length === 1 ? ' object' : ' objects') + ' · ' + (A.q ? 'search' : files + (files === 1 ? ' file' : ' files') + ' in the archive, ' + fmtBytes(bytes)); }
+      extractBtn.title = sel.length ? 'Extract selected files (Ctrl+E)' : 'Extract (Ctrl+E)';
+    }
+    function syncSel() { $$('.ar-row', main).forEach(r => { const on = A.sel.has(r.dataset.path); r.classList.toggle('sel', on); r.setAttribute('aria-selected', on); }); paintStatus(); }
+    const itemAt = (path) => shown.find(it => it.path === path);
+    function select(path, ev) {
+      if (!A) return; const idx = shown.findIndex(it => it.path === path);
+      if (ev && ev.shiftKey && A.anchor != null) { const a = shown.findIndex(it => it.path === A.anchor), [lo, hi] = a < idx ? [a, idx] : [idx, a]; if (!(ev.ctrlKey || ev.metaKey)) A.sel.clear(); for (let i = lo; i <= hi; i++) A.sel.add(shown[i].path); }
+      else if (ev && (ev.ctrlKey || ev.metaKey)) { A.sel.has(path) ? A.sel.delete(path) : A.sel.add(path); A.anchor = path; }
+      else { A.sel = new Set([path]); A.anchor = path; }
+      syncSel();
+    }
+    function bindList(list) {
+      const pathOf = (t) => { const r = t.closest('.ar-row'); return r ? r.dataset.path : null; };
+      list.addEventListener('pointerdown', (ev) => { if (ev.button === 2) return; const p = pathOf(ev.target); if (p) { if (ev.detail > 1) return; select(p, ev); list.focus({ preventScroll: true }); } else { A.sel.clear(); syncSel(); } });
+      list.addEventListener('dblclick', (ev) => { const p = pathOf(ev.target); if (p) { const it = itemAt(p); it && openItem(it); } });
+      list.addEventListener('contextmenu', (ev) => { ev.preventDefault(); const p = pathOf(ev.target); if (p) { if (!A.sel.has(p)) select(p, ev); itemMenu(ev); } else { A.sel.clear(); syncSel(); bgMenu(ev); } });
+      list.addEventListener('keydown', (ev) => {
+        if (!A || ev.ctrlKey || ev.metaKey || ev.altKey) return; const k = ev.key, i = A.anchor != null ? shown.findIndex(it => it.path === A.anchor) : -1;
+        if (k === 'ArrowDown' || k === 'ArrowUp') { ev.preventDefault(); const n = clamp((i < 0 ? (k === 'ArrowDown' ? 0 : shown.length - 1) : i + (k === 'ArrowDown' ? 1 : -1)), 0, shown.length - 1); if (shown[n]) { select(shown[n].path, ev.shiftKey ? ev : null); const el = $('.ar-row[data-path="' + CSS.escape(shown[n].path) + '"]', list); el && el.scrollIntoView({ block: 'nearest' }); } }
+        else if (k === 'Home' || k === 'End') { ev.preventDefault(); const t = k === 'Home' ? shown[0] : shown[shown.length - 1]; if (t) { select(t.path); const el = $('.ar-row[data-path="' + CSS.escape(t.path) + '"]', list); el && el.scrollIntoView({ block: 'nearest' }); } }
+        else if (k === 'Enter') { ev.preventDefault(); const sel = shown.filter(it => A.sel.has(it.path)); if (sel.length === 1) openItem(sel[0]); }
+        else if (k === 'Backspace') { ev.preventDefault(); goUp(); }
+        else if (k === 'Delete') { ev.preventDefault(); deleteSel(); }
+      });
+    }
+
+    /* ---------- navigation ---------- */
+    function cd(path) { if (!A) return; A.cwd = path; A.q = ''; search = false; A.sel.clear(); A.anchor = null; render(); }
+    function goUp() { if (A && A.cwd) cd(dirOf2(A.cwd)); }
+    function toggleSearch(on) { if (!A || view !== 'list') return; search = on == null ? !search : on; if (!search) A.q = ''; render(); }
+
+    /* ---------- opening single files ---------- */
+    async function openItem(it) {
+      if (it.dir) { cd(it.path); return; }
+      const e = it.entry; if (!e) return;
+      if (e.link) { toast('“' + it.name + '” is a link and can’t be opened'); return; }
+      setBusy({ text: 'Opening “' + it.name + '”…', frac: null });
+      try {
+        const ctx = { pw: A.pw }; if (!(await ArcOps.unlock(A.arc, [e], ctx, dlg))) { setBusy(null); return; } A.pw = ctx.pw;
+        const data = await A.arc.read(e, A.pw), dir = HOME() + '/.cache/file-roller/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+        FS.mkdir(dir, true); const target = dir + '/' + it.name, r = await Arc.storeBytes(target, data, e.mtime);
+        if (r !== true) throw new Arc.ArcError('could not unpack “' + it.name + '”'); setBusy(null); openPath(target);
+      } catch (err) { setBusy(null); toast((err && err.message) ? err.message.charAt(0).toUpperCase() + err.message.slice(1) : 'Could not open the file'); }
+    }
+
+    /* ---------- extract ---------- */
+    async function extractFlow(which) {
+      if (!A || busy) return; const sel = shown.filter(it => A.sel.has(it.path)), arcDir = A.path ? ArcOps.dirOf(A.path) : null;
+      const o = await ArcOps.extractDialog(dlg, { name: A.name, dest: arcDir || HOME() + '/Documents', archiveDir: arcDir, makeFolder: ArcOps.topLevel(A.arc) > 1, hasSel: sel.length > 0 });
+      if (!o) return; const useSel = (which === 'sel' || (o.only === 'sel')) && sel.length;
+      const entries = useSel ? ArcOps.entriesFor(A.arc, sel) : A.arc.entries, dest = o.makeFolder ? o.dest + '/' + FS.uniqueName(o.dest, ArcOps.stem(A.name)) : o.dest;
+      setBusy({ text: 'Preparing…', frac: 0, cancel: true, cancelled: false });
+      try {
+        const ctx = { pw: A.pw, conflict: o.conflict }, r = await ArcOps.run(A.arc, entries, dest, ui(), ctx, A.name); setBusy(null);
+        if (!r) return; A.pw = ctx.pw != null ? ctx.pw : A.pw;
+        toast(ArcOps.summary(r, dest), { button: 'Show in Files', onbutton: () => WM.open('files', { path: dest }) });
+        if (r.errors.length) dlg({ title: 'Some Files Could Not Be Extracted', body: h('div.ar-errs', r.errors.slice(0, 30).map(t => h('div', t.charAt(0).toUpperCase() + t.slice(1)))), buttons: [{ label: 'Close', kind: 'suggested', value: 'ok' }] });
+      } catch (e) { setBusy(null); dlg({ title: 'Extraction Failed', body: (e && e.message ? e.message.charAt(0).toUpperCase() + e.message.slice(1) : 'Something went wrong') + '.', buttons: [{ label: 'Close', kind: 'suggested', value: 'ok' }] }); }
+    }
+
+    /* ---------- modify (path-backed ZIP / TAR / TAR.GZ without passwords) ---------- */
+    async function rewrite(mutate, doneText) {
+      if (!canModify() || busy) return; setBusy({ text: 'Updating archive…', frac: 0 });
+      try {
+        const base = A.arc.entries.filter(e => !e.other && !e.link).map(e => ({ path: e.path, dir: e.dir, mtime: e.mtime, mode: e.mode, data: () => A.arc.read(e) }));
+        const items = mutate(base), map = new Map(); items.forEach(it => map.set(it.path, it));
+        const blob = await Arc.create(A.arc.kind, [...map.values()], { onProgress: (d, n) => { setBusy({ text: 'Updating archive…', frac: d / n }); } });
+        const r = await ArcOps.storeBlob(A.path, blob); if (r !== true) throw new Arc.ArcError('the archive could not be saved (' + r + ')');
+        const keep = { cwd: A.cwd, sortKey: A.sortKey, sortDir: A.sortDir, path: A.path, name: A.name }; setBusy(null);
+        const arc = await Arc.open(blob, keep.name); A = Object.assign(A, { arc, blob, blobSize: blob.size, sel: new Set(), anchor: null }); if (!Arc.listDir(arc, A.cwd).length && A.cwd && !arc.entries.some(e => e.path.startsWith(A.cwd + '/'))) A.cwd = '';
+        render(); toast(doneText);
+      } catch (e) { setBusy(null); render(); toast('Couldn’t update the archive: ' + ((e && e.message) || e)); }
+    }
+    function addHost(files) {
+      files = [...files]; if (!files.length) return; const pre = A.cwd ? A.cwd + '/' : '';
+      rewrite(items => items.concat(files.map(f => ({ path: pre + (f.webkitRelativePath || f.name), dir: false, mtime: f.lastModified || Date.now(), data: f }))), 'Added ' + files.length + (files.length === 1 ? ' file' : ' files'));
+    }
+    function addFs(paths) {
+      const pre = A.cwd ? A.cwd + '/' : '', add = Arc.gather(paths).map(it => Object.assign(it, { path: pre + it.path })); if (!add.length) return;
+      rewrite(items => items.concat(add), 'Added ' + paths.length + (paths.length === 1 ? ' item' : ' items'));
+    }
+    function addDialog() {
+      if (!canModify()) return; const inp = h('input', { type: 'file', multiple: true, hidden: true, onchange: () => { addHost(inp.files); inp.remove(); } }); win.body.append(inp); inp.click();
+    }
+    function deleteSel() {
+      if (!A || !canModify()) { if (A && !canModify()) toast(A.arc.encrypted ? 'Archives with passwords can’t be modified' : (A.path ? 'This archive type can’t be modified' : 'Archives opened from your computer can’t be modified')); return; }
+      const sel = shown.filter(it => A.sel.has(it.path)); if (!sel.length) return; const gone = new Set(), prefixes = sel.map(it => it.path);
+      rewrite(items => items.filter(it => !prefixes.some(p => it.path === p || it.path.startsWith(p + '/'))), 'Deleted ' + sel.length + (sel.length === 1 ? ' item' : ' items') + ' from the archive');
+    }
+
+    /* ---------- properties ---------- */
+    function properties(it) {
+      const rowsT = [];
+      if (it) {
+        const e = it.entry; rowsT.push(['Name', it.name], ['Type', typeOf(it)], ['Location', '/' + dirOf2(it.path)], ['Size', it.dir ? (it.count || 0) + ' items, ' + fmtBytes(it.size) : fmtBytes(it.size) + ' (' + it.size.toLocaleString() + ' bytes)']);
+        if (e && !it.dir && e.csize != null && A.arc.kind === 'zip') rowsT.push(['Compressed', fmtBytes(e.csize) + (e.size ? ' (' + Math.round(100 - e.csize / e.size * 100) + '% smaller)' : '')]);
+        rowsT.push(['Modified', ArcOps.arWhen(it.mtime)]); if (e && e.mode) rowsT.push(['Permissions', (e.mode & 0o777).toString(8).padStart(3, '0')]); if (e && e.enc) rowsT.push(['Protection', 'Password protected']);
+      } else {
+        const files = A.arc.entries.filter(e => !e.dir), dirs = A.arc.entries.filter(e => e.dir).length, bytes = files.reduce((a, e) => a + e.size, 0);
+        rowsT.push(['Name', A.name], ['Type', A.arc.label]); if (A.path) rowsT.push(['Location', ArcOps.dirOf(A.path).replace(HOME(), '~')]); rowsT.push(['Archive size', fmtBytes(A.blobSize)], ['Contents', files.length + (files.length === 1 ? ' file' : ' files') + (dirs ? ', ' + dirs + (dirs === 1 ? ' folder' : ' folders') : '')], ['Uncompressed size', fmtBytes(bytes)]);
+        if (bytes) rowsT.push(['Compression ratio', (A.blobSize / bytes * 100).toFixed(0) + '% of the original']); if (A.arc.encrypted) rowsT.push(['Protection', 'Contains password protected files']);
+      }
+      dlg({ title: it ? it.name : 'Properties', body: h('div.ar-props', rowsT.map(([k, v]) => h('div.ar-prow', h('span.k', k), h('span.v', v)))), buttons: [{ label: 'Close', kind: 'suggested', value: 'ok' }] });
+    }
+
+    /* ---------- menus ---------- */
+    function itemMenu(ev) {
+      const sel = shown.filter(it => A.sel.has(it.path)), one = sel.length === 1 ? sel[0] : null;
+      showMenu(ev.clientX, ev.clientY, [{ label: 'Open', disabled: !one, action: () => one && openItem(one) }, { label: 'Extract…', shortcut: 'Ctrl+E', action: () => extractFlow('sel') }, { sep: true },
+        { label: 'Delete from Archive', danger: true, shortcut: 'Delete', disabled: !canModify(), action: deleteSel }, { sep: true }, { label: 'Properties', shortcut: 'Alt+Enter', disabled: !one, action: () => one && properties(one) }]);
+    }
+    function bgMenu(ev) {
+      showMenu(ev.clientX, ev.clientY, [{ label: 'Extract All…', shortcut: 'Ctrl+E', action: () => extractFlow('all') }, { label: 'Add Files…', disabled: !canModify(), action: addDialog }, { sep: true }, { label: 'Select All', shortcut: 'Ctrl+A', action: selectAll }, { label: 'Properties', action: () => properties(null) }]);
+    }
+    function selectAll() { if (!A) return; A.sel = new Set(shown.map(it => it.path)); if (shown.length) A.anchor = shown[0].path; syncSel(); }
+    function mainMenu(a) {
+      const r = a.getBoundingClientRect();
+      showMenu(r.right - 4, r.bottom + 6, [{ label: 'Open Archive…', shortcut: 'Ctrl+O', action: () => openDialog() }, { label: 'New Window', action: () => WM.open('file-roller', {}) }, { sep: true }, { label: 'Properties', shortcut: 'Alt+Enter', disabled: !A, action: () => A && properties(null) }, { sep: true },
+        { label: 'Keyboard Shortcuts', action: shortcuts }, { label: 'About Archive Manager', action: about }]);
+    }
+    function shortcuts() {
+      const K = [['Open an archive', 'Ctrl+O'], ['Extract', 'Ctrl+E'], ['Add files', 'Ctrl+Shift+A'], ['Search', 'Ctrl+F'], ['Select all', 'Ctrl+A'], ['Open the selected item', 'Enter'], ['Go up a folder', 'Backspace'], ['Delete from archive', 'Delete'], ['Properties', 'Alt+Enter']];
+      dlg({ title: 'Keyboard Shortcuts', body: h('div.rb-keys', K.map(([a, b]) => h('div.rb-key', h('span', a), h('kbd', b)))), buttons: [{ label: 'Close', kind: 'suggested', value: 'ok' }] });
+    }
+    function about() { dlg({ title: 'Archive Manager', body: h('div', { style: { textAlign: 'center' } }, h('p', 'Create and modify an archive, or view and unpack an existing one.'), h('p', { style: { opacity: .7, marginTop: '8px' } }, 'ZIP, TAR, TAR.GZ and GZ are supported. 7z, RAR, XZ and BZip2 can’t be opened here.')), buttons: [{ label: 'Close', kind: 'suggested', value: 'ok' }] }); }
+
+    /* ---------- open dialog ---------- */
+    function findArchives() {
+      const out = [], skip = /^\./; const walk = (dir, depth) => { (FS.list(dir) || []).forEach(e => { if (skip.test(e.name)) return; if (e.n.t === 'd') { if (depth < 3 && e.name !== 'Trash') walk(e.path, depth + 1); } else if (AR_NAME_RE.test(e.name)) out.push(e); }); };
+      walk(HOME(), 0); return out;
+    }
+    function openDialog() {
+      if (busy) return; const files = findArchives();
+      const pick = (e) => { back.remove(); hadDlg = false; openPathArc(e.path); };
+      const list = h('div.te-open', files.map(e => h('button.te-open-row', { type: 'button', onclick: () => pick(e) }, fileTypeIcon('archive', 28), h('span', h('b', e.name), h('small', e.path.replace(HOME(), '~') + ' · ' + fmtBytes(FS.sizeOf(e.n)))))));
+      const inp = h('input', { type: 'file', hidden: true, onchange: () => { const f = inp.files[0]; if (f) { back.remove(); hadDlg = false; openBlob(f, f.name, null); } } });
+      const close = () => { back.remove(); hadDlg = false; setTimeout(focusList, 0); };
+      const back = h('div.dlg-back', { onpointerdown: (e) => e.stopPropagation(), onkeydown: (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } } }, h('div.dlg.te-open-dlg', { role: 'dialog', 'aria-label': 'Open Archive' }, h('h2.dlg-title', 'Open Archive'), files.length ? list : h('p.dlg-text', 'No archives were found in your Home folder.'), h('div.dlg-btns', btn('Browse This Computer…', { onclick: () => inp.click() }), btn('Cancel', { onclick: close })), inp));
+      hadDlg = true; win.body.append(back); setTimeout(() => { const f = $('.te-open-row', back) || $('.btn', back); f && f.focus(); }, 30);
+    }
+
+    /* ---------- drag and drop ---------- */
+    const isFileDrag = (ev) => (typeof FilesDrag !== 'undefined' && FilesDrag.paths) || (ev.dataTransfer && [...ev.dataTransfer.types].includes('Files'));
+    let dragN = 0; const hint = () => { win.el.classList.toggle('ar-drop', dragN > 0); };
+    win.body.addEventListener('dragenter', (ev) => { if (isFileDrag(ev)) { dragN++; hint(); } });
+    win.body.addEventListener('dragleave', (ev) => { if (isFileDrag(ev)) { dragN = Math.max(0, dragN - 1); hint(); } });
+    win.body.addEventListener('dragover', (ev) => { if (isFileDrag(ev)) { ev.preventDefault(); ev.dataTransfer.dropEffect = 'copy'; } });
+    win.body.addEventListener('drop', (ev) => {
+      dragN = 0; hint(); if (!isFileDrag(ev)) return; ev.preventDefault();
+      const fsPaths = typeof FilesDrag !== 'undefined' && FilesDrag.paths ? FilesDrag.paths.slice() : null, host = [...(ev.dataTransfer.files || [])];
+      if (A && view === 'list' && canModify()) { if (fsPaths) addFs(fsPaths); else addHost(host); return; }
+      if (fsPaths) { const p = fsPaths.find(x => { const n = FS.node(x); return n && n.t === 'f'; }); if (p) openPathArc(p); } else if (host[0]) openBlob(host[0], host[0].name, null);
+    });
+
+    /* ---------- keys ---------- */
+    win.el.addEventListener('keydown', (e) => {
+      if (e.defaultPrevented || hadDlg || $('.dlg-back', win.el)) return; const k = e.key.toLowerCase(), c = e.ctrlKey || e.metaKey, tag = (e.target.tagName || '').toLowerCase();
+      if (c && k === 'o') { e.preventDefault(); openDialog(); }
+      else if (c && k === 'e' && A && view === 'list') { e.preventDefault(); extractFlow(); }
+      else if (c && e.shiftKey && k === 'a' && A && canModify()) { e.preventDefault(); addDialog(); }
+      else if (c && k === 'f' && A && view === 'list') { e.preventDefault(); toggleSearch(true); const s = $('.ar-search', main); s && s.focus(); }
+      else if (c && k === 'a' && A && view === 'list' && tag !== 'input') { e.preventDefault(); selectAll(); }
+      else if (e.altKey && e.key === 'Enter' && A && view === 'list') { e.preventDefault(); const sel = shown.filter(it => A.sel.has(it.path)); properties(sel.length === 1 ? sel[0] : null); }
+      else if (e.altKey && e.key === 'ArrowUp') { e.preventDefault(); goUp(); }
+      else if (e.key === 'Escape' && A && view === 'list' && tag !== 'input') { if (A.sel.size) { A.sel.clear(); syncSel(); } else if (A.q || search) toggleSearch(false); }
+    });
+    const ro = new ResizeObserver(() => win.el.classList.toggle('ar-narrow', win.el.clientWidth < 620)); ro.observe(win.el);
+
+    /* ---------- go ---------- */
+    render();
+    if (args && args.path) openPathArc(args.path);
+    else if (args && args.blob) openBlob(args.blob, args.name || 'archive', null);
+
+    win.ar = { get state() { return A; }, get shown() { return shown; }, get view() { return view; }, get info() { return info; }, open: openPathArc, openBlob, cd, extractFlow, select, selectAll, openItem, deleteSel, addFs, addHost, properties, toggleSearch, goUp, get busy() { return busy; } };
+    const grab = () => { if (needFocus && !destroyed && view !== 'busy' && !hadDlg) { needFocus = false; focusList(); } };
+    return { onOpen() { setTimeout(grab, 40); }, onFocus() { grab(); }, destroy() { destroyed = true; ro.disconnect(); } };
+  },
+});
+
 /* ---- 77-capcmd.js ---- */
 'use strict';
 /* gnome-screenshot: take a screenshot from the terminal */
@@ -9347,8 +10618,13 @@ self.onmessage = async (ev) => {
       core.setProgress((d) => post({ ev: 'progress', progress: d.progress, time: d.time }));
       post({ ev: 'done', id });
     } else if (m.cmd === 'mount') {
-      try { core.FS.mkdir('/in'); } catch (e) { }
-      core.FS.mount(core.FS.filesystems.WORKERFS, { blobs: [{ name: m.name, data: m.blob }] }, '/in');
+      const dir = m.dir || '/in';
+      try { core.FS.mkdir(dir); } catch (e) { }
+      core.FS.mount(core.FS.filesystems.WORKERFS, { blobs: [{ name: m.name, data: m.blob }] }, dir);
+      post({ ev: 'done', id });
+    } else if (m.cmd === 'umount') {
+      try { core.FS.unmount(m.dir); } catch (e) { }
+      try { core.FS.rmdir(m.dir); } catch (e) { }
       post({ ev: 'done', id });
     } else if (m.cmd === 'exec' || m.cmd === 'ffprobe') {
       core.setTimeout(-1);
@@ -9546,7 +10822,81 @@ const Convert = (() => {
     })();
     return { promise, cancel() { cancelled = true; job.terminate(); } };
   }
-  return { available: present, start, caps: ffCaps, plan: ffPlan, args: ffArgs, assets };
+  /* grab(file, { at, probeOnly }) -> Promise<{ dur, hasVideo, w, h, vc, ac, title, artist, album, blob? }>
+     For the Files app: reads the length of a file the browser cannot open (and, unless probeOnly, one
+     JPEG frame at `at` = a fraction of the way in). One worker is kept for a while and reused for a
+     whole folder, one file at a time, then unloaded again so it does not hold on to memory. */
+  const shared = { job: null, n: 0, idle: 0, chain: Promise.resolve() };
+  function grab(file, opts) {
+    opts = opts || {};
+    const run = async () => {
+      clearTimeout(shared.idle);
+      if (!shared.job || shared.job.dead) { const j = new FFJob(); await j.start(await assets()); shared.job = j; }
+      const job = shared.job, dir = '/g' + (++shared.n), name = safeName(file), inFile = dir + '/' + name;
+      try {
+        await job.call('mount', { name, blob: file, dir });
+        const lines = []; job.onlog = (m) => { if (m.type === 'stdout') lines.push(m.message); };
+        await job.call('ffprobe', { args: ['-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', inFile] });
+        job.onlog = null;
+        let info; try { info = JSON.parse(lines.join('\n')); } catch (e) { throw new Error('unreadable'); }
+        const S = info.streams || [], fm = info.format || {}, tg = Object.assign({}, fm.tags);
+        Object.keys(tg).forEach(k => { tg[k.toLowerCase()] = tg[k]; });
+        const v0 = S.find(s => s.codec_type === 'video' && !(s.disposition && s.disposition.attached_pic)), a0 = S.find(s => s.codec_type === 'audio');
+        const dur = parseFloat(fm.duration) || parseFloat(v0 && v0.duration) || parseFloat(a0 && a0.duration) || 0;
+        const out = { dur, hasVideo: !!v0, w: v0 ? v0.width | 0 : 0, h: v0 ? v0.height | 0 : 0, vc: v0 && v0.codec_name, ac: a0 && a0.codec_name, title: tg.title || '', artist: tg.artist || '', album: tg.album || '' };
+        if (v0 && !opts.probeOnly) {
+          const at = dur ? Math.max(0, Math.min(dur * (opts.at == null ? 0.1 : opts.at), Math.max(0, dur - 0.4))) : 0;
+          const r = await job.call('exec', { args: ['-ss', at.toFixed(2), '-i', inFile, '-map', '0:' + v0.index, '-frames:v', '1', '-vf', "scale='min(320,iw)':-2", '-q:v', '5', '-update', '1', '-f', 'image2', '/g.jpg'] });
+          if (r.ret === 0) { try { const o = await job.call('read', { path: '/g.jpg' }); if (o.data.length > 200) out.blob = new Blob([o.data], { type: 'image/jpeg' }); } catch (e) { } }
+        }
+        return out;
+      } catch (e) {
+        if (e.message !== 'unreadable') { job.terminate(); if (shared.job === job) shared.job = null; }   // a crashed worker is not reused
+        throw e;
+      } finally {
+        try { if (!job.dead) await job.call('umount', { dir }); } catch (e) { }
+        clearTimeout(shared.idle); shared.idle = setTimeout(() => { job.terminate(); if (shared.job === job) shared.job = null; }, 20000);
+      }
+    };
+    const p = shared.chain.then(run, run); shared.chain = p.catch(() => { }); return p;
+  }
+  /* encodeAudio(file, fmt, { channels, title }) -> Promise<Blob>
+     Sound Recorder: turns the recording (a WAV) into Ogg Vorbis, FLAC, AAC (.m4a) or MP3. Shares the worker with grab(). */
+  const AFMT = {
+    ogg: { ext: 'ogg', mime: 'audio/ogg', args: ['-c:a', 'libvorbis', '-q:a', '5'] },
+    flac: { ext: 'flac', mime: 'audio/flac', args: ['-c:a', 'flac'] },
+    m4a: { ext: 'm4a', mime: 'audio/mp4', args: ['-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart'] },
+    mp3: { ext: 'mp3', mime: 'audio/mpeg', args: ['-c:a', 'libmp3lame', '-q:a', '3'] },
+  };
+  function encodeAudio(file, fmt, o) {
+    o = o || {}; const F = AFMT[fmt]; if (!F) return Promise.reject(new Error('unknown format ' + fmt));
+    const run = async () => {
+      clearTimeout(shared.idle);
+      if (!shared.job || shared.job.dead) { const j = new FFJob(); await j.start(await assets()); shared.job = j; }
+      const job = shared.job, dir = '/g' + (++shared.n), name = safeName(file), out = '/enc.' + F.ext;
+      try {
+        await job.call('mount', { name, blob: file, dir });
+        const args = ['-i', dir + '/' + name, '-vn', '-map_metadata', '-1'];
+        if (o.channels) args.push('-ac', String(o.channels));
+        args.push(...F.args);
+        if (o.title) args.push('-metadata', 'title=' + o.title);
+        if (o.date) args.push('-metadata', 'date=' + o.date);
+        args.push(out);
+        const r = await job.call('exec', { args });
+        if (r.ret !== 0) throw new Error('the encoder stopped with code ' + r.ret);
+        const d = await job.call('read', { path: out });
+        if (!d.data || d.data.length < 64) throw new Error('the encoder produced nothing');
+        return new Blob([d.data], { type: F.mime });
+      } catch (e) {
+        job.terminate(); if (shared.job === job) shared.job = null; throw e;
+      } finally {
+        try { if (!job.dead) await job.call('umount', { dir }); } catch (e) { }
+        clearTimeout(shared.idle); shared.idle = setTimeout(() => { job.terminate(); if (shared.job === job) shared.job = null; }, 20000);
+      }
+    };
+    const p = shared.chain.then(run, run); shared.chain = p.catch(() => { }); return p;
+  }
+  return { available: present, start, grab, encodeAudio, caps: ffCaps, plan: ffPlan, args: ffArgs, assets };
 })();
 
 /* ---- 77-music-tags.js ---- */
@@ -10920,6 +12270,376 @@ Apps.register({
 });
 const clampN = (x, a, b) => Math.max(a, Math.min(b, x));
 
+/* ---- 77-recorder.js ---- */
+/* =====================================================================
+   Sound Recorder
+   - records from the microphone (getUserMedia + MediaRecorder), with a live waveform
+   - recordings are encoded to Ogg Vorbis / FLAC / MP3 / M4A by the built-in converter (or saved as WAV),
+     kept in this browser (IndexedDB) and mirrored into ~/Music/Recordings so Files and Rhythmbox see them
+   ===================================================================== */
+const SR_FORMATS = [['ogg', 'Ogg Vorbis'], ['flac', 'FLAC'], ['mp3', 'MP3'], ['m4a', 'MPEG-4 Audio (AAC)'], ['wav', 'WAV (uncompressed)']];
+const SR_MIME = { ogg: 'audio/ogg', flac: 'audio/flac', mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', weba: 'audio/webm' };
+const SR_PEAKS = 140;
+
+function srIcon(name, size = 18) {
+  const P = {
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7"/>',
+    stop: '<rect x="6.2" y="6.2" width="11.6" height="11.6" rx="2.4" fill="currentColor" stroke="none"/>',
+    more: '<circle cx="12" cy="5.5" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.7" fill="currentColor" stroke="none"/>',
+    export: '<path d="M12 4v11M7.5 10.8L12 15.3l4.5-4.5M5 19.5h14"/>',
+    rename: '<path d="M4.5 19.5l.9-4.1L15.9 4.9a1.9 1.9 0 012.7 0l.5.5a1.9 1.9 0 010 2.7L8.6 18.6z"/><path d="M14.2 6.6l3.2 3.2"/>',
+    files: '<path d="M3.5 7.5A1.5 1.5 0 015 6h4l2 2h8a1.5 1.5 0 011.5 1.5v8A1.5 1.5 0 0119 19H5a1.5 1.5 0 01-1.5-1.5z"/>',
+  };
+  if (!P[name]) return vpIcon(name, size);
+  const s = document.createElementNS(NS_SVG, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', size); s.setAttribute('height', size); s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '1.8'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = P[name]; return s;
+}
+
+/* ---------- the stored recordings (IndexedDB) + the ~/Music/Recordings mirror ---------- */
+const RecLib = (() => {
+  const recs = [], subs = new Set(); let ready = null, restored = null, syncT = 0;
+  const open = () => ready || (ready = new Promise((res) => {
+    try {
+      const r = indexedDB.open('soundrecorder', 1);
+      r.onupgradeneeded = () => { r.result.createObjectStore('meta', { keyPath: 'key' }); r.result.createObjectStore('files', { keyPath: 'key' }); };
+      r.onsuccess = () => res(r.result); r.onerror = () => res(null); r.onblocked = () => res(null);
+    } catch (e) { res(null); }
+  }));
+  const run = async (stores, mode, fn) => {
+    const db = await open(); if (!db) return null;
+    return new Promise((res) => { try { const t = db.transaction(stores, mode); const out = fn(t); t.oncomplete = () => res(out && 'result' in out ? out.result : true); t.onerror = t.onabort = () => res(null); } catch (e) { res(null); } });
+  };
+  const dir = () => HOME() + '/Music/Recordings';
+  const emit = () => subs.forEach(f => { try { f(); } catch (e) { } });
+  const metaOf = (r) => ({ key: r.key, name: r.name, ext: r.ext, type: r.type, size: r.size, ts: r.ts, dur: r.dur, peaks: r.peaks });
+  const nextName = () => { const used = new Set(recs.map(r => r.name)); let k = 1; while (used.has('Recording ' + k)) k++; return 'Recording ' + k; };
+  const cleanName = (s) => String(s || '').replace(/[\\/\0]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^\.+/, '').slice(0, 120);
+
+  function makeRec(meta, blob, persisted) {
+    try { FS.mkdir(dir(), true); } catch (e) { }
+    const url = URL.createObjectURL(blob), ext = meta.ext; let path = null, name = meta.name;
+    try {
+      const nm = FS.uniqueName(dir(), name + '.' + ext); path = dir() + '/' + nm; name = nm.slice(0, nm.length - ext.length - 1);
+      FS.write(path, url, false, { mime: meta.type || SR_MIME[ext] || 'audio/mpeg', size: blob.size, volatile: true });
+    } catch (e) { path = null; }
+    const r = Object.assign({}, meta, { name, blob, url, path, persisted: !!persisted });
+    recs.push(r); return r;
+  }
+  async function save(meta, blob) {
+    const r = makeRec(meta, blob, true);
+    await run(['meta', 'files'], 'readwrite', (t) => { t.objectStore('meta').put(metaOf(r)); t.objectStore('files').put({ key: r.key, blob }); });
+    emit(); return r;
+  }
+  const put = (r) => r.persisted ? run(['meta'], 'readwrite', (t) => { t.objectStore('meta').put(metaOf(r)); }) : null;
+  function rename(r, to) {                                  // new name -> file renamed too
+    let nn = cleanName(to); if (!nn || nn === r.name) return r.name;
+    if (recs.some(x => x !== r && x.name === nn)) { let k = 2; while (recs.some(x => x !== r && x.name === nn + ' (' + k + ')')) k++; nn += ' (' + k + ')'; }
+    const nm = FS.uniqueName(dir(), nn + '.' + r.ext), np = dir() + '/' + nm;
+    if (r.path && FS.node(r.path)) { if (FS.move(r.path, np) !== true) return r.name; }
+    r.path = np; r.name = nm.slice(0, nm.length - r.ext.length - 1); put(r); emit(); return r.name;
+  }
+  async function drop(r, keepData) {                        // out of the list + Files (+ the database unless it is only being hidden)
+    const i = recs.indexOf(r); if (i >= 0) recs.splice(i, 1);
+    if (r.path && FS.node(r.path)) { try { FS.remove(r.path); } catch (e) { } }
+    if (r.persisted) await run(['meta', 'files'], 'readwrite', (t) => { t.objectStore('meta').delete(r.key); t.objectStore('files').delete(r.key); });
+    emit();
+  }
+  async function undrop(r) {                                // "Undo" after a delete: same recording, back in the list, Files and database
+    if (recs.includes(r)) return r;
+    const back = makeRec(metaOf(r), r.blob, true); back.key = r.key; back.ts = r.ts; back.dur = r.dur;
+    await run(['meta', 'files'], 'readwrite', (t) => { t.objectStore('meta').put(metaOf(back)); t.objectStore('files').put({ key: back.key, blob: back.blob }); });
+    recs.sort((a, b) => a.ts - b.ts); emit(); return back;
+  }
+  function restore() {
+    if (restored) return restored;
+    return restored = (async () => {
+      const data = await run(['meta', 'files'], 'readonly', (t) => { const a = t.objectStore('meta').getAll(), b = t.objectStore('files').getAll(); return { get result() { return { metas: a.result, files: b.result }; } }; });
+      if (data && data.metas) { const fm = new Map(data.files.map(f => [f.key, f.blob])); data.metas.sort((a, b) => a.ts - b.ts).forEach(m => { const b = fm.get(m.key); if (b) makeRec(m, b, true); }); emit(); }
+      return recs;
+    })();
+  }
+  /* Files renamed / deleted a recording: follow it */
+  function sync() {
+    let changed = false;
+    recs.slice().forEach(r => {
+      const n = r.path && FS.node(r.path); if (n && FS.read(r.path) === r.url) return;
+      const hit = (FS.list(dir()) || []).find(e => { const nn = e.n || e.node; return nn && nn.t === 'f' && FS.read(e.path || (dir() + '/' + e.name)) === r.url; });
+      if (hit) {
+        const p = hit.path || (dir() + '/' + hit.name), nm = FS.split(p)[1], dot = nm.lastIndexOf('.');
+        r.path = p; r.name = dot > 0 ? nm.slice(0, dot) : nm;
+        put(r);
+      } else { recs.splice(recs.indexOf(r), 1); if (r.persisted) run(['meta', 'files'], 'readwrite', (t) => { t.objectStore('meta').delete(r.key); t.objectStore('files').delete(r.key); }); }
+      changed = true;
+    });
+    if (changed) emit();
+  }
+  try { FS.onChange(() => { clearTimeout(syncT); syncT = setTimeout(sync, 120); }); } catch (e) { }
+  return { recs, dir, nextName, cleanName, save, rename, drop, undrop, restore, sub: (f) => { subs.add(f); return () => subs.delete(f); }, get ready() { return restored || restore(); } };
+})();
+
+/* ---------- turning what the browser recorded into a WAV / waveform ---------- */
+function srWav(buf, channels) {
+  const n = buf.length, rate = buf.sampleRate, ch = channels === 2 ? 2 : 1, a = buf.getChannelData(0), b = buf.numberOfChannels > 1 ? buf.getChannelData(1) : a;
+  const bytes = n * ch * 2, out = new DataView(new ArrayBuffer(44 + bytes)); let o = 0;
+  const str = (s) => { for (let i = 0; i < s.length; i++) out.setUint8(o++, s.charCodeAt(i)); };
+  str('RIFF'); out.setUint32(o, 36 + bytes, true); o += 4; str('WAVEfmt '); out.setUint32(o, 16, true); o += 4; out.setUint16(o, 1, true); o += 2; out.setUint16(o, ch, true); o += 2;
+  out.setUint32(o, rate, true); o += 4; out.setUint32(o, rate * ch * 2, true); o += 4; out.setUint16(o, ch * 2, true); o += 2; out.setUint16(o, 16, true); o += 2; str('data'); out.setUint32(o, bytes, true); o += 4;
+  const s16 = (v) => { v = Math.max(-1, Math.min(1, v)); return v < 0 ? v * 0x8000 : v * 0x7fff; };
+  for (let i = 0; i < n; i++) { if (ch === 1) { out.setInt16(o, s16((a[i] + b[i]) / (a === b ? 1 : 2)), true); o += 2; } else { out.setInt16(o, s16(a[i]), true); out.setInt16(o + 2, s16(b[i]), true); o += 4; } }
+  return new Blob([out.buffer], { type: 'audio/wav' });
+}
+function srPeaks(buf, count) {
+  const n = buf.length, chs = []; for (let c = 0; c < buf.numberOfChannels; c++) chs.push(buf.getChannelData(c));
+  const out = new Array(count).fill(0), seg = Math.max(1, Math.floor(n / count)); let top = 0;
+  for (let k = 0; k < count; k++) { let m = 0; const s = k * seg, e = Math.min(n, s + seg); for (let c = 0; c < chs.length; c++) { const d = chs[c]; for (let i = s; i < e; i += 3) { const v = d[i] < 0 ? -d[i] : d[i]; if (v > m) m = v; } } out[k] = m; if (m > top) top = m; }
+  const k = top > 0.04 ? 0.92 / top : 1;                    // quiet recordings are drawn larger, silence stays flat
+  return out.map(v => Math.round(Math.min(1, v * k) * 100));
+}
+
+Apps.register({
+  id: 'sound-recorder', name: 'Sound Recorder', exec: 'gnome-sound-recorder', keywords: ['microphone', 'record', 'audio', 'voice', 'mic', 'sound', 'recording', 'memo'], size: [620, 620], min: [360, 440], singleton: true,
+  create(win, args) {
+    win.el.classList.add('sr-win');
+    const S = (() => { try { return Object.assign({ fmt: 'ogg', ch: 1, mic: '' }, Store.get('soundrecorder', {})); } catch (e) { return { fmt: 'ogg', ch: 1, mic: '' }; } })();
+    const persist = () => { try { Store.set('soundrecorder', S); } catch (e) { } };
+    let destroyed = false, view = 'list', R = null, sel = null, playing = null, errInfo = null, saveText = '', pendingDel = null, raf = 0;
+    const main = h('div.sr'), list = h('div.sr-list', { tabindex: 0, role: 'list', 'aria-label': 'Recordings' });
+
+    /* ---------- header ---------- */
+    const recBtn = h('button.btn.suggested.sr-recbtn', { type: 'button', title: 'Record (Ctrl+R)', 'aria-label': 'Record', onclick: () => startRec() }, srIcon('mic', 17), h('span', 'Record'));
+    const menuBtn = btn(null, { icon: 'menu', title: 'Main Menu', onclick: (e) => mainMenu(e.currentTarget) });
+    win.header({ start: [recBtn], center: h('span.hb-title', 'Sound Recorder'), end: [menuBtn] });
+    win.body.append(main);
+    const setBar = () => { recBtn.hidden = view !== 'list'; menuBtn.hidden = view === 'save'; };
+
+    /* ---------- helpers ---------- */
+    const fmtLen = (t) => { t = Math.max(0, t || 0); const m = Math.floor(t / 60), s = Math.floor(t % 60); return m + ':' + pad(s); };
+    const fmtBig = (t) => { t = Math.max(0, t || 0); const m = Math.floor(t / 60), s = Math.floor(t % 60), d = Math.floor((t * 10) % 10); return pad(m) + ':' + pad(s) + '.' + d; };
+    const fmtWhen = (ts) => { const d = new Date(ts), hm = pad(d.getHours()) + ':' + pad(d.getMinutes()); const f = fmtDate(ts); return f === hm ? 'Today ' + hm : (f === 'Yesterday' ? 'Yesterday ' + hm : f + ' ' + hm); };
+    const fmtName = (ext) => (SR_FORMATS.find(f => f[0] === ext) || [0, ext === 'weba' ? 'WebM Opus' : ext.toUpperCase()])[1];
+    const micInd = (on) => { const old = $('#topbar .tb-mic'); if (old) old.remove(); if (!on) return; const tr = $('#topbar .tb-right'); if (tr) tr.prepend(h('span.tb-mic', { title: 'Microphone in use', 'aria-label': 'Microphone in use' }, srIcon('mic', 14), h('i'))); };
+
+    /* keep keyboard shortcuts working when a redraw (or a closed dialog) takes the focused element away */
+    main.tabIndex = -1;
+    const hadFocus = () => win.el.contains(document.activeElement) || (win.el.classList.contains('focused') && (!document.activeElement || document.activeElement === document.body));
+    const focusMain = () => { if (destroyed) return; const t = view === 'list' && list.isConnected ? list : main; try { t.focus({ preventScroll: true }); } catch (e) { } };
+
+    /* ---------- views ---------- */
+    function setView(v, extra) { view = v; if (v === 'save') saveText = extra || saveText; if (v === 'error') errInfo = extra; render(); }
+    function render() {
+      if (destroyed) return; const keep = hadFocus(); setBar(); clear(main); try { draw(); } finally { if (keep) focusMain(); }
+    }
+    function draw() {
+      if (view === 'rec') return drawRecView();
+      if (view === 'save') return main.append(h('div.status-page.sr-busy', h('div.sr-spin'), h('h2', saveText || 'Saving recording…'), h('p', 'This only takes a moment.')));
+      if (view === 'error') {
+        const e = errInfo || {}; main.append(h('div.status-page', srIcon('mic', 64), h('h2', e.title || 'Recording failed'), h('p', e.text || ''), h('div.sr-errbtns', e.settings ? btn('Open Privacy Settings', { kind: 'suggested', cls: 'pill', onclick: () => WM.open('settings', { panel: 'privacy' }) }) : null, btn('Try Again', { cls: 'pill', kind: e.settings ? '' : 'suggested', onclick: () => { setView('list'); startRec(); } }), btn('Back', { cls: 'pill', onclick: () => setView('list') }))));
+        return;
+      }
+      if (!RecLib.recs.length) { main.append(h('div.status-page.sr-empty', h('div.sr-bigmic', srIcon('mic', 44)), h('h2', 'Record Sound'), h('p', 'Press the Record button to start capturing audio from your microphone.'), btn('Record', { kind: 'suggested', cls: 'pill', onclick: () => startRec() }))); return; }
+      renderList(); main.append(list);
+    }
+
+    /* ---------- the list of recordings ---------- */
+    function renderList() {
+      const keep = hadFocus(); clear(list); const box = h('div.sr-box');
+      RecLib.recs.slice().sort((a, b) => b.ts - a.ts).forEach(r => box.append(rowFor(r)));
+      list.append(box); if (sel) paintWave(sel); if (keep) focusMain();
+    }
+    function rowFor(r) {
+      const open = sel === r.key, isPlay = playing && playing.rec === r && !playing.au.paused;
+      const pb = h('button.sr-play', { type: 'button', title: isPlay ? 'Pause' : 'Play', 'aria-label': (isPlay ? 'Pause ' : 'Play ') + r.name, onclick: (e) => { e.stopPropagation(); togglePlay(r); } }, srIcon(isPlay ? 'pause' : 'play', 18));
+      const mb = h('button.sr-more', { type: 'button', title: 'More', 'aria-label': 'Options for ' + r.name, onclick: (e) => { e.stopPropagation(); rowMenu(r, e.currentTarget); } }, srIcon('more', 18));
+      const wave = h('canvas.sr-pw', { 'aria-label': 'Waveform. Click to seek.' }), t1 = h('span.sr-t1', '0:00'), t2 = h('span.sr-t2', '-' + fmtLen(r.dur));
+      wave.addEventListener('pointerdown', (e) => { e.stopPropagation(); const b = wave.getBoundingClientRect(); const f = Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)); seekTo(r, f); wave.setPointerCapture(e.pointerId); const mv = (ev) => seekTo(r, Math.max(0, Math.min(1, (ev.clientX - b.left) / b.width)), true); const up = () => { wave.removeEventListener('pointermove', mv); wave.removeEventListener('pointerup', up); }; wave.addEventListener('pointermove', mv); wave.addEventListener('pointerup', up); });
+      const row = h('div.sr-row', { class: (open ? 'open ' : '') + (isPlay ? 'playing' : ''), role: 'listitem', dataset: { key: r.key }, onclick: () => selectRec(r.key), ondblclick: () => togglePlay(r), oncontextmenu: (e) => { e.preventDefault(); selectRec(r.key, true); rowMenu(r, null, e); } },
+        h('div.sr-top', pb, h('div.sr-info', h('div.sr-name', r.name), h('div.sr-meta', fmtWhen(r.ts) + ' · ' + fmtName(r.ext) + ' · ' + fmtBytes(r.size))), h('div.sr-dur', fmtLen(r.dur)), mb),
+        h('div.sr-ex', { onclick: (e) => e.stopPropagation() }, wave, h('div.sr-times', t1, t2)));
+      return row;
+    }
+    function selectRec(key, keep) { if (sel === key && !keep) { sel = null; } else sel = key; if (view === 'list') renderList(); }
+    function paintWave(key) {
+      const r = RecLib.recs.find(x => x.key === key), row = $(`.sr-row[data-key="${key}"]`, list), cv = row && $('.sr-pw', row); if (!r || !cv) return;
+      const w = cv.clientWidth || 400, hh = cv.clientHeight || 56, dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(hh * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(hh * dpr); }
+      const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, hh);
+      const cs = getComputedStyle(row), acc = cs.getPropertyValue('--accent').trim() || '#e95420', dim = cs.getPropertyValue('--dim-fg').trim() || '#888';
+      const pk = r.peaks && r.peaks.length ? r.peaks : new Array(SR_PEAKS).fill(4), n = Math.max(8, Math.floor(w / 5)), frac = playing && playing.rec === r && r.dur ? Math.min(1, playing.au.currentTime / r.dur) : 0;
+      for (let i = 0; i < n; i++) {
+        const v = pk[Math.min(pk.length - 1, Math.floor(i / n * pk.length))] / 100, bh = Math.max(3, v * (hh - 6)), x = i * (w / n) + 1;
+        g.fillStyle = i / n < frac ? acc : dim; g.globalAlpha = i / n < frac ? 1 : .5; g.beginPath(); g.roundRect ? g.roundRect(x, (hh - bh) / 2, Math.max(2, w / n - 2.4), bh, 1.5) : g.rect(x, (hh - bh) / 2, Math.max(2, w / n - 2.4), bh); g.fill();
+      }
+      g.globalAlpha = 1;
+    }
+    function tickPlay() {
+      cancelAnimationFrame(raf); if (!playing || destroyed) return; const { rec, au } = playing, row = $(`.sr-row[data-key="${rec.key}"]`, list);
+      if (row) { $('.sr-t1', row).textContent = fmtLen(au.currentTime); $('.sr-t2', row).textContent = '-' + fmtLen(Math.max(0, (rec.dur || au.duration || 0) - au.currentTime)); paintWave(rec.key); }
+      if (!au.paused) raf = requestAnimationFrame(tickPlay);
+    }
+    function stopPlay(reset) {
+      if (!playing) return; const { rec, au } = playing; au.pause(); cancelAnimationFrame(raf);
+      if (reset) { au.currentTime = 0; playing = null; } if (view === 'list') renderList();
+    }
+    function togglePlay(r) {
+      if (view !== 'list') return;
+      if (playing && playing.rec === r) { if (playing.au.paused) { playing.au.play().catch(() => { }); } else playing.au.pause(); sel = r.key; renderList(); tickPlay(); return; }
+      if (playing) { playing.au.pause(); }
+      const au = new Audio(r.url); au.preload = 'auto'; playing = { rec: r, au }; sel = r.key;
+      au.onended = () => { if (playing && playing.au === au) { playing = null; } if (view === 'list') renderList(); };
+      au.onpause = () => { if (playing && playing.au === au && view === 'list' && !au.ended) renderList(); };
+      au.onerror = () => { win.toast('This recording could not be played.'); if (playing && playing.au === au) playing = null; if (view === 'list') renderList(); };
+      au.play().then(() => { if (view === 'list') { renderList(); tickPlay(); } }).catch(() => { });
+    }
+    function seekTo(r, f, quiet) {
+      if (!playing || playing.rec !== r) { const au = new Audio(r.url); playing = { rec: r, au }; au.onended = () => { if (playing && playing.au === au) playing = null; if (view === 'list') renderList(); }; au.addEventListener('loadedmetadata', () => { au.currentTime = f * (r.dur || au.duration || 0); tickPlay(); }, { once: true }); sel = r.key; if (!quiet) { au.pause(); } return; }
+      const d = r.dur || playing.au.duration || 0; if (d) playing.au.currentTime = f * d; tickPlay();
+    }
+    function rowMenu(r, anchor, ev) {
+      const items = [{ label: 'Rename…', shortcut: 'F2', action: () => renameRec(r) }, { label: 'Export…', shortcut: 'Ctrl+S', action: () => exportRec(r) }, { label: 'Show in Files', action: () => WM.open('files', { path: RecLib.dir() }) }, { sep: true }, { label: 'Delete', shortcut: 'Del', danger: true, action: () => deleteRec(r) }];
+      if (anchor) { const b = anchor.getBoundingClientRect(); showMenu(b.right - 4, b.bottom + 4, items); } else showMenu(ev.clientX, ev.clientY, items);
+    }
+    async function renameRec(r) {
+      const d = await win.dialog({ title: 'Rename Recording', input: { value: r.name, selectAll: true }, buttons: [{ label: 'Cancel', value: 'cancel' }, { label: 'Rename', kind: 'suggested', value: 'ok' }] });
+      focusMain(); if (d.button !== 'ok' || !d.value || !d.value.trim()) return; const got = RecLib.rename(r, d.value); if (got !== RecLib.cleanName(d.value)) win.toast('Renamed to “' + got + '” because that name was already taken.');
+    }
+    function exportRec(r) { const a = h('a', { href: r.url, download: r.name + '.' + r.ext }); document.body.append(a); a.click(); a.remove(); win.toast('Saved “' + r.name + '.' + r.ext + '” to your downloads.'); }
+    async function deleteRec(r) {
+      if (playing && playing.rec === r) { playing.au.pause(); playing = null; } if (sel === r.key) sel = null;
+      await RecLib.drop(r); const mine = pendingDel = r;
+      win.toast('Deleted “' + r.name + '”', { button: 'Undo', onbutton: async () => { if (pendingDel !== mine) return; pendingDel = null; const back = await RecLib.undrop(mine); if (!destroyed) { sel = back.key; if (view === 'list') render(); } } });
+      if (!destroyed && view === 'list') render();
+    }
+
+    /* ---------- recording ---------- */
+    function errFor(e) {
+      const n = e && e.name;
+      if (n === 'NotAllowedError' || n === 'SecurityError') return { title: 'Microphone access was blocked', text: 'Sound Recorder needs permission to use the microphone. Allow it in your browser (look for the microphone icon near the address bar) and try again.' };
+      if (n === 'NotFoundError' || n === 'OverconstrainedError' || n === 'DevicesNotFoundError') return { title: 'No microphone found', text: 'Connect a microphone, or choose another one in Preferences, then try again.' };
+      if (n === 'NotReadableError' || n === 'AbortError') return { title: 'The microphone is busy', text: 'Another application may be using it. Close it and try again.' };
+      return { title: 'Recording failed', text: String((e && e.message) || e || 'Something went wrong.') };
+    }
+    async function startRec() {
+      if (view !== 'list' || R) return;
+      if (Store.get('set.mic', true) === false) return setView('error', { title: 'Microphone access is turned off', text: 'Turn on Microphone under Settings → Privacy & Security to record sound.', settings: true });
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') return setView('error', { title: 'Recording is not available', text: 'This browser cannot record from a microphone.' });
+      stopPlay(true);
+      let stream; const want = { audio: Object.assign({ channelCount: S.ch, echoCancellation: false, noiseSuppression: false, autoGainControl: false }, S.mic ? { deviceId: { exact: S.mic } } : {}) };
+      try { stream = await navigator.mediaDevices.getUserMedia(want); }
+      catch (e) { if (S.mic && (e.name === 'OverconstrainedError' || e.name === 'NotFoundError')) { S.mic = ''; persist(); try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e2) { return setView('error', errFor(e2)); } } else return setView('error', errFor(e)); }
+      if (destroyed) { stream.getTracks().forEach(t => t.stop()); return; }
+      let mime = ''; for (const m of ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4']) { if (MediaRecorder.isTypeSupported(m)) { mime = m; break; } }
+      let mr; try { mr = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined); } catch (e) { stream.getTracks().forEach(t => t.stop()); return setView('error', errFor(e)); }
+      const AC = window.AudioContext || window.webkitAudioContext, ctx = new AC(), src = ctx.createMediaStreamSource(stream), an = ctx.createAnalyser(); an.fftSize = 1024; src.connect(an);
+      const chunks = [];
+      R = { stream, mr, ctx, an, chunks, mime: mr.mimeType || mime || 'audio/webm', t0: performance.now(), acc: 0, paused: false, bars: [], cur: 0, last: 0, buf: new Uint8Array(an.fftSize), over: false };
+      mr.ondataavailable = (ev) => { if (ev.data && ev.data.size) chunks.push(ev.data); };      // (the last piece arrives after stop(), when R is already gone)
+      mr.onerror = () => { if (R) finishRec(true); };
+      stream.getAudioTracks().forEach(t => t.addEventListener('ended', () => { if (R && R.stream === stream) finishRec(true); }));
+      mr.start(250); micInd(true); view = 'rec'; render();
+    }
+    const elapsed = () => R ? (R.acc + (R.paused ? 0 : (performance.now() - R.t0) / 1000)) : 0;
+    function drawRecView() {
+      const big = h('div.sr-big', { role: 'timer', 'aria-label': 'Recording time' }, fmtBig(elapsed())), cv = h('canvas.sr-wave', { 'aria-hidden': 'true' }), state = h('div.sr-state', R && R.paused ? 'Paused' : 'Recording');
+      const bCancel = h('button.sr-circ.flat', { type: 'button', title: 'Cancel (Esc)', 'aria-label': 'Cancel recording', onclick: () => cancelRec() }, srIcon('close', 22)), bPause = h('button.sr-circ.flat', { type: 'button', title: 'Pause (Space)', 'aria-label': R && R.paused ? 'Resume' : 'Pause', onclick: () => pauseRec() }, srIcon(R && R.paused ? 'play' : 'pause', 24)), bStop = h('button.sr-circ.stop', { type: 'button', title: 'Stop and save (Enter)', 'aria-label': 'Stop and save', onclick: () => finishRec(true) }, srIcon('stop', 28));
+      main.append(h('div.sr-recview', { class: R && R.paused ? 'paused' : '' }, state, big, cv, h('div.sr-ctl', h('div.sr-cw', bCancel, h('span', 'Cancel')), h('div.sr-cw', bPause, h('span', R && R.paused ? 'Resume' : 'Pause')), h('div.sr-cw', bStop, h('span', 'Stop')))));
+      cancelAnimationFrame(raf); const frame = (now) => {
+        if (!R || destroyed || view !== 'rec') return;
+        R.an.getByteTimeDomainData(R.buf); let m = 0; for (let i = 0; i < R.buf.length; i++) { const v = Math.abs(R.buf[i] - 128) / 128; if (v > m) m = v; }
+        R.cur = Math.max(m, R.cur * 0.82);
+        if (!R.paused && now - R.last > 45) { R.last = now; R.bars.push(R.cur); if (R.bars.length > 600) R.bars.splice(0, R.bars.length - 600); }
+        big.textContent = fmtBig(elapsed());
+        const w = cv.clientWidth || 400, hh = cv.clientHeight || 110, dpr = Math.min(2, window.devicePixelRatio || 1);
+        if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(hh * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(hh * dpr); }
+        const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, hh);
+        const acc = R.paused ? (getComputedStyle(cv).getPropertyValue('--dim-fg') || '#888') : '#e01b24', N = Math.floor(w / 6), tail = R.bars.slice(-N); g.fillStyle = acc;
+        g.globalAlpha = .18; g.fillRect(0, hh / 2 - .5, w, 1); g.globalAlpha = 1;
+        for (let i = 0; i < tail.length; i++) { const bh = Math.max(3, Math.min(1, tail[i] * 1.5) * (hh - 8)), x = w - (tail.length - i) * 6; g.globalAlpha = .35 + .65 * (i / tail.length); g.beginPath(); g.roundRect ? g.roundRect(x, (hh - bh) / 2, 3.4, bh, 1.7) : g.rect(x, (hh - bh) / 2, 3.4, bh); g.fill(); }
+        g.globalAlpha = 1; raf = requestAnimationFrame(frame);
+      }; raf = requestAnimationFrame(frame);
+    }
+    function pauseRec() {
+      if (!R) return; if (R.paused) { try { R.mr.resume(); } catch (e) { } R.t0 = performance.now(); R.paused = false; micInd(true); }
+      else { try { R.mr.pause(); } catch (e) { } R.acc += (performance.now() - R.t0) / 1000; R.paused = true; micInd(false); }
+      render();
+    }
+    async function cancelRec() {
+      if (!R) return;
+      if (elapsed() > 2) { if (R.paused === false) { /* keep recording behind the dialog */ } const d = await win.dialog({ title: 'Discard this recording?', body: 'The sound captured so far will be lost.', buttons: [{ label: 'Keep Recording', value: 'keep' }, { label: 'Discard', kind: 'destructive', value: 'discard' }] }); focusMain(); if (d.button !== 'discard' || !R) return; }
+      finishRec(false);
+    }
+    async function finishRec(keep) {
+      const r = R; if (!r) return; R = null; cancelAnimationFrame(raf); const dur = r.acc + (r.paused ? 0 : (performance.now() - r.t0) / 1000);
+      await new Promise((res) => { r.mr.onstop = res; try { if (r.mr.state !== 'inactive') r.mr.stop(); else res(); } catch (e) { res(); } setTimeout(res, 1500); });
+      r.stream.getTracks().forEach(t => t.stop()); try { r.ctx.close(); } catch (e) { } micInd(false);
+      if (!keep || !r.chunks.length || dur < 0.3) { if (!destroyed) { setView('list'); if (keep) win.toast('That recording was too short to keep.'); } return; }
+      if (!destroyed) setView('save', 'Saving recording…');
+      try { const rec = await encodeAndSave(new Blob(r.chunks, { type: r.mime }), dur); if (!destroyed) { sel = rec.key; setView('list'); } else notify({ app: 'sound-recorder', appName: 'Sound Recorder', title: 'Recording saved', body: rec.name + '.' + rec.ext + ' is in Music › Recordings.' }); }
+      catch (e) { if (!destroyed) { setView('list'); win.toast('The recording could not be saved: ' + ((e && e.message) || e)); } }
+    }
+    async function encodeAndSave(raw, secs) {
+      let buf = null, dur = secs, peaks = new Array(SR_PEAKS).fill(4);
+      try { const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext; buf = await new OAC(2, 1, 44100).decodeAudioData(await raw.arrayBuffer()); dur = buf.duration; peaks = srPeaks(buf, SR_PEAKS); } catch (e) { buf = null; }
+      const name = RecLib.nextName(), year = String(new Date().getFullYear()); let blob = null, ext = S.fmt, note = '';
+      if (!buf) { blob = raw; ext = 'weba'; note = 'The recording was kept as it came from the browser.'; }
+      else if (ext === 'wav') blob = srWav(buf, S.ch);
+      else {
+        if (typeof Convert !== 'undefined' && Convert.available()) {
+          const opt = { channels: S.ch, title: name, date: year };
+          try { blob = await Convert.encodeAudio(new File([raw], 'rec.webm', { type: raw.type }), ext, opt); } catch (e1) { try { blob = await Convert.encodeAudio(new File([srWav(buf, S.ch)], 'rec.wav', { type: 'audio/wav' }), ext, opt); } catch (e2) { blob = null; } }
+        }
+        if (!blob) { ext = 'wav'; blob = srWav(buf, S.ch); note = 'Saved as WAV because ' + fmtName(S.fmt) + ' encoding was not available.'; }
+      }
+      const rec = await RecLib.save({ key: rbUid(), name, ext, type: SR_MIME[ext], size: blob.size, ts: Date.now(), dur, peaks }, blob);
+      if (note && !destroyed) setTimeout(() => win.toast(note), 250);
+      return rec;
+    }
+
+    /* ---------- menu, preferences ---------- */
+    function mainMenu(a) { const r = a.getBoundingClientRect(); showMenu(r.right - 4, r.bottom + 6, [{ label: 'Preferences', shortcut: 'Ctrl+,', action: () => prefs() }, { label: 'Keyboard Shortcuts', shortcut: 'Ctrl+?', action: () => shortcuts() }, { label: 'About Sound Recorder', action: () => about() }]); }
+    async function prefs() {
+      const row = (t, s, c) => h('div.sr-pref', h('div', h('div.sr-pt', t), s ? h('div.sr-ps', s) : null), c);
+      const micSel = dropdown([['', 'Default']], S.mic || '', (v) => { S.mic = v; persist(); }, 'Microphone');
+      try { if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) { const ds = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput' && d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications'); ds.forEach((d, i) => micSel.append(h('option', { value: d.deviceId, selected: d.deviceId === S.mic }, d.label || 'Microphone ' + (i + 1)))); micSel.value = S.mic || ''; } } catch (e) { }
+      const body = h('div.sr-prefs', row('Audio Format', 'Used for new recordings', dropdown(SR_FORMATS, S.fmt, (v) => { S.fmt = v; persist(); }, 'Audio format')), row('Channels', null, dropdown([['1', 'Mono'], ['2', 'Stereo']], String(S.ch), (v) => { S.ch = +v; persist(); }, 'Channels')), row('Microphone', null, micSel));
+      win.dialog({ title: 'Preferences', body, buttons: [{ label: 'Close', kind: 'suggested', value: 'ok' }] }).then(focusMain);
+    }
+    function shortcuts() {
+      const K = [['Record', 'Ctrl+R'], ['Pause / resume while recording', 'Space'], ['Stop and save', 'Enter'], ['Cancel recording', 'Esc'], ['Play / pause the selected recording', 'Space'], ['Rename', 'F2'], ['Export', 'Ctrl+S'], ['Delete', 'Delete'], ['Preferences', 'Ctrl+,']];
+      win.dialog({ title: 'Keyboard Shortcuts', body: h('div.rb-keys', K.map(([a, b]) => h('div.rb-key', h('span', a), h('kbd', b)))), buttons: [{ label: 'Close', kind: 'suggested', value: 'ok' }] }).then(focusMain);
+    }
+    function about() { win.dialog({ title: 'Sound Recorder', body: h('div', { style: { textAlign: 'center' } }, h('p', 'A simple, modern sound recorder.'), h('p', { style: { opacity: .7, marginTop: '8px' } }, 'Recordings are kept in this browser and appear in Music › Recordings.')), buttons: [{ label: 'Close', kind: 'suggested', value: 'ok' }] }); }
+
+    /* ---------- keys ---------- */
+    win.el.addEventListener('keydown', (e) => {
+      if (e.defaultPrevented) return; const k = e.key, c = e.ctrlKey || e.metaKey, tag = (e.target.tagName || '').toLowerCase();
+      if (document.querySelector('.dlg-back') && win.el.contains(document.querySelector('.dlg-back'))) return;
+      if (view === 'rec') {
+        if (k === ' ' && tag !== 'button') { e.preventDefault(); pauseRec(); } else if (k === 'Enter' && tag !== 'button') { e.preventDefault(); finishRec(true); } else if (k === 'Escape') { e.preventDefault(); cancelRec(); }
+        return;
+      }
+      if (view !== 'list') return;
+      if (c && (k === 'r' || k === 'R')) { e.preventDefault(); startRec(); return; }
+      if (c && k === ',') { e.preventDefault(); prefs(); return; }
+      const cur = RecLib.recs.find(x => x.key === sel);
+      if (c && (k === 's' || k === 'S') && cur) { e.preventDefault(); exportRec(cur); return; }
+      if (k === 'F2' && cur) { e.preventDefault(); renameRec(cur); return; }
+      if ((k === 'Delete' || k === 'Backspace') && cur && tag !== 'input') { e.preventDefault(); deleteRec(cur); return; }
+      if ((k === ' ' || k === 'Enter') && cur && tag !== 'button') { e.preventDefault(); togglePlay(cur); return; }
+      if (k === 'ArrowDown' || k === 'ArrowUp') { const l = RecLib.recs.slice().sort((a, b) => b.ts - a.ts); if (!l.length) return; e.preventDefault(); let i = l.findIndex(x => x.key === sel); i = clamp(i + (k === 'ArrowDown' ? 1 : -1), 0, l.length - 1); if (i < 0) i = 0; selectRec(l[i].key, true); }
+    });
+
+    /* ---------- life cycle ---------- */
+    const off = RecLib.sub(() => { if (view === 'list' && !destroyed) { if (sel && !RecLib.recs.some(r => r.key === sel)) sel = null; if (playing && !RecLib.recs.includes(playing.rec)) { playing.au.pause(); playing = null; } render(); } });
+    RecLib.ready.then(() => { if (!destroyed && view === 'list') render(); });
+    render();
+    win.sr = { get view() { return view; }, get recording() { return !!R; }, get paused() { return !!(R && R.paused); }, get elapsed() { return elapsed(); }, get playing() { return playing && { name: playing.rec.name, paused: playing.au.paused, t: playing.au.currentTime }; }, get selected() { return sel; }, S, start: startRec, stop: () => finishRec(true), pause: pauseRec, cancel: () => finishRec(false), render };
+    return {
+      onOpen(a) { if (a && a.record) startRec(); },
+      onResize() { if (view === 'list' && sel) paintWave(sel); },
+      destroy() { destroyed = true; off(); cancelAnimationFrame(raf); if (playing) { playing.au.pause(); playing = null; } if (R) finishRec(true); },
+    };
+  },
+});
+
 /* ---- 78-web.js ---- */
 'use strict';
 /* =====================================================================
@@ -11117,6 +12837,7 @@ Apps.register({
   buildSprite();
   FS.load();
   try { RBLib.restore(); } catch (e) { }
+  try { RecLib.restore(); } catch (e) { }
   AppInstall.boot();
   if (Settings.get('wpVer') < 1) { if (Settings.get('wallpaper') === 'resolute') Settings.set('wallpaper', 'stingray'); Settings.set('wpVer', 1); }
   applyTheme(); applyWallpaper();
