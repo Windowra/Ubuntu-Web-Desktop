@@ -53,13 +53,17 @@
 ● ● ●   changelog.log — ubuntu@ubuntu: ~
 ────────────────────────────────────────────────────────────
 
-[v1.2] RhythmBox Update 
-+ New Music , Radio station and more through the app
-+ Can be played different music file
-+ Better then Spotify or Music!
+[v1.4] Sound + Archive Update 
++ New App: Sound Recorder & Archive Manager
++ Record your own voice in Sound Recorder
++ You can upload Zip FIles in your Main Computer! All Files or anything!!!
+
+[v1.3] New Files Thumbnail Update [Late Update]
++ Video Files Thumbnail is visible!
++ Image Files Thumbnail is visible!
 
 [Next] Coming Soon...
-File Thumbnail update...
+Camera & RhythmBox Upgrade
 ```
 
 
